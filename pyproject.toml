@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geophys-layout-guard"
+version = "2.0.0"
+description = "Constrained SE(2) MAP Inference under Empirical LLM Priors and Verifier-Guided Self-Distillation for 3D Indoor Layouts"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "httpx>=0.25",
+]
+
+[tool.setuptools.packages.find]
+include = ["geophys_layout_guard*"]

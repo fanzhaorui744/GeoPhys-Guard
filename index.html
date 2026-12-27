@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoPhys-Guard v2 — Constrained SE(2) MAP &amp; Verifier-Guided 3D Layout Synthesis</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card2: #111c33;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --blue: #38bdf8;
+      --emerald: #10b981;
+      --purple: #a78bfa;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0f1d3a 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Hero */
+    .hero {
+      padding: 54px 0 38px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+      font-weight: 850;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 14px;
+    }
+    h1 .grad {
+      background: linear-gradient(90deg, #38bdf8, #34d399, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      max-width: 780px;
+      margin: 0 auto 24px;
+      font-size: 1.08rem;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 650;
+      font-size: 0.92rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--blue); text-decoration: none; }
+    .btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: transparent; }
+    .btn.emerald { background: linear-gradient(135deg, #059669, #0d9488); border-color: transparent; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 12px;
+      text-align: left;
+    }
+    .kpi .val { font-size: 1.55rem; font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .hero-gif {
+      width: 100%;
+      max-width: 960px;
+      border-radius: 14px;
+      border: 1px solid #1e3a5f;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+    .sec-desc { color: var(--muted); margin-bottom: 22px; font-size: 0.96rem; }
+
+    /* Interactive Physics Sandbox */
+    .sandbox-wrap {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    #sandboxCanvas {
+      width: 100%;
+      height: 410px;
+      background: #080d1a;
+      border-radius: 12px;
+      border: 1px solid #1e3a5f;
+      cursor: grab;
+      display: block;
+    }
+    #sandboxCanvas:active { cursor: grabbing; }
+    .sb-panel { display: flex; flex-direction: column; gap: 14px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: var(--blue); }
+    .chip.active-bad { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: var(--red); }
+    .chip.active-good { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border-color: var(--emerald); }
+    .status-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .status-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald); color: #6ee7b7; }
+    .status-bad { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fca5a5; }
+    .control-row {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+    }
+    .control-row label { display: flex; justify-content: space-between; color: var(--muted); margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--blue); }
+
+    /* Draggable Blender Slider */
+    .compare-box {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1e3a5f;
+      user-select: none;
+      touch-action: none;
+      background: #05080f;
+    }
+    .compare-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-before { clip-path: inset(0 50% 0 0); }
+    .compare-divider {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px rgba(56,189,248,0.85);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      color: #f8fafc;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      pointer-events: none;
+    }
+    .tag-overlay {
+      position: absolute;
+      top: 12px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(255,255,255,0.16);
+      pointer-events: none;
+    }
+
+    /* Tabs */
+    .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .tab-card img { width: 100%; border-radius: 10px; background: #fff; }
+    .metric-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .metric-mini {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+    .metric-mini strong { display: block; font-size: 1.05rem; color: var(--blue); }
+
+    /* Code & BibTeX */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .code-box {
+      position: relative;
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    pre { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.8rem; color: #cbd5e1; white-space: pre-wrap; }
+    .copy-btn {
+      position: absolute; top: 10px; right: 10px;
+      padding: 4px 10px; border-radius: 6px;
+      font-size: 0.75rem; font-weight: 700;
+      background: var(--card2); color: var(--blue);
+      border: 1px solid var(--border); cursor: pointer;
+    }
+
+    footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+    @media (max-width: 860px) {
+      .kpi-grid, .sandbox-wrap, .metric-strip, .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="pill">3D Scene Synthesis · Verifier-Guided Inference</div>
+    <h1><span class="grad">GeoPhys-Guard v2</span></h1>
+    <p class="subtitle">
+      Constrained SE(2) MAP Inference under Empirical LLM Priors &amp; Zero-Leakage Verifier-DPO Self-Distillation for Non-Rectangular 3D Indoor Layouts.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#architecture">📐 Method Overview</a>
+      <span class="btn" style="opacity:0.8;cursor:default;">📄 Paper (Coming Soon)</span>
+      <a class="btn" href="https://github.com/fanzhaorui744/GeoPhys-Guard" target="_blank">💻 GitHub Repository</a>
+      <a class="btn emerald" href="#sandbox">🧪 Interactive Physics Sandbox</a>
+      <a class="btn" href="#bibtex">📑 BibTeX</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="val" style="color:var(--emerald)">100.00%</div><div class="lbl">Strict 0 cm Valid (670 Rooms)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--blue)">&lt; 2 ms</div><div class="lbl">Exact CPU Polygon + 3D SAT Gate</div></div>
+      <div class="kpi"><div class="val" style="color:var(--purple)">13.0×</div><div class="lbl">Blender 5.2 Mesh Boolean Drop</div></div>
+      <div class="kpi"><div class="val" style="color:var(--amber)">1.32×</div><div class="lbl">Verifier-DPO End-to-End Speedup</div></div>
+    </div>
+
+    <img class="hero-gif" src="assets/rollout_demo.gif" alt="12-Step Empty-to-Full Autoregressive Rollout Demo"/>
+  </div>
+</header>
+
+<section id="sandbox">
+  <div class="container">
+    <h2>Interactive Non-Rectangular Room Sandbox</h2>
+    <p class="sec-desc">Switch between real 3D-FRONT concave rooms and solvers, or <strong>drag / rotate</strong> the target object to see live 2D polygon OOB + OBB SAT collision verification.</p>
+    <div class="sandbox-wrap">
+      <canvas id="sandboxCanvas" width="660" height="410"></canvas>
+      <div class="sb-panel">
+        <div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">1. Select Concave 3D-FRONT Room</div>
+          <div class="chip-group" id="roomBtns"></div>
+        </div>
+        <div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">2. Compare Placement Policy</div>
+          <div class="chip-group" id="presetBtns">
+            <button class="chip active-bad" data-preset="s0">S0 Greedy (Invalid)</button>
+            <button class="chip" data-preset="directproj">1-Call DirectProj</button>
+            <button class="chip" data-preset="s2v2">GeoPhys-Guard v2 (Ours)</button>
+          </div>
+        </div>
+        <div id="sbStatus" class="status-box status-bad">Checking...</div>
+        <div class="control-row">
+          <label><span>Target Orientation (Yaw)</span><span id="yawReadout">0°</span></label>
+          <input id="yawSlider" type="range" min="-180" max="180" step="1" value="0" />
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="chip" id="rot90Btn">+90° Snap</button>
+            <button class="chip" id="resetBtn">Reset Selected Preset</button>
+          </div>
+        </div>
+        <div id="roomMeta" style="font-size:0.82rem;color:var(--muted);"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blender">
+  <div class="container">
+    <h2>Blender 5.2.3 LTS Articulated Mesh Audit (Drag Slider)</h2>
+    <p class="sec-desc">Zero-code-sharing EXACT Boolean intersection verification across 50 articulated multi-part mesh rooms: <strong>96.0%</strong> valid, <strong>0.0%</strong> furniture--furniture collisions, <strong>13.0×</strong> lower violation volume.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px;" id="blControls">
+      <button class="chip active" data-room="002">Room #002</button>
+      <button class="chip" data-room="008">Room #008</button>
+      <button class="chip" data-room="018">Room #018</button>
+      <button class="chip" data-room="021">Room #021</button>
+      <span style="width:1px;background:var(--border);margin:0 4px;"></span>
+      <button class="chip active" data-base="S0">Left: S0 Greedy</button>
+      <button class="chip" data-base="S1">Left: S1 (BoN-4)</button>
+    </div>
+    <div class="compare-box" id="compareBox">
+      <img id="imgAfter" src="assets/blender_renders/b52_002_S2v2.png" alt="GeoPhys-Guard v2"/>
+      <img id="imgBefore" class="compare-before" src="assets/blender_renders/b52_002_S0.png" alt="Baseline"/>
+      <div class="tag-overlay" style="left:12px;color:#fca5a5;" id="leftTag">S0 Greedy</div>
+      <div class="tag-overlay" style="right:12px;color:#6ee7b7;">GeoPhys-Guard v2 (Ours)</div>
+      <div class="compare-divider" id="cmpLine"></div>
+      <div class="compare-knob" id="cmpKnob">↔</div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="container">
+    <h2>Benchmark Explorer</h2>
+    <p class="sec-desc">Four core empirical pillars verified on 670 non-rectangular rooms, 150 external-solver rooms, 100 multi-step rollouts, and zero-leakage distillation.</p>
+    <div class="tab-bar" id="tabBar">
+      <button class="chip active" data-tab="0">1. Cross-Scale Pareto (670 &amp; 150)</button>
+      <button class="chip" data-tab="1">2. Sys2 MAP vs. DirectProj</button>
+      <button class="chip" data-tab="2">3. 12-Step Rollout &amp; Post-Hoc MAP</button>
+      <button class="chip" data-tab="3">4. Verifier-DPO Self-Distillation</button>
+      <button class="chip" data-tab="4">5. 3D Voxel &amp; Blender 5.2 Audits</button>
+    </div>
+    <div class="tab-card" id="tabContent"></div>
+  </div>
+</section>
+
+<section id="architecture">
+  <div class="container">
+    <h2>Closed-Loop Architecture &amp; Quickstart</h2>
+    <p class="sec-desc">Online constrained SE(2) MAP inference on semantic support submanifolds paired with offline house- and polygon-disjoint Verifier-DPO.</p>
+    <div class="tab-card" style="margin-bottom:18px;">
+      <img src="assets/figures/fig1_framework_overview.png" alt="GeoPhys-Guard v2 Pipeline"/>
+    </div>
+    <div class="two-col" id="bibtex">
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyPre('qsCode', this)">Copy</button>
+        <div style="font-size:0.8rem;color:var(--blue);font-weight:700;margin-bottom:8px;">Python Quickstart</div>
+        <pre id="qsCode">pip install -e .
+python -m unittest discover -s geophys_layout_guard/tests
+
+from geophys_layout_guard import GeoPhysPlugin, PluginConfig, ReSpaceAdapter
+plugin = GeoPhysPlugin(ReSpaceAdapter(), PluginConfig(mode="incremental"))
+res = plugin.infer(generator, prompt, context=ctx)</pre>
+      </div>
+      <div class="code-box">
+        <button class="copy-btn" onclick="copyPre('bibCode', this)">Copy</button>
+        <div style="font-size:0.8rem;color:var(--purple);font-weight:700;margin-bottom:8px;">BibTeX Citation</div>
+        <pre id="bibCode">@article{geophysguard2026,
+  title={GeoPhys-Guard v2: Constrained SE(2) MAP Inference under Empirical LLM Priors and Verifier-Guided Self-Distillation for Non-Rectangular 3D Indoor Layout Synthesis},
+  author={GeoPhys-Guard Authors},
+  year={2026}
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    GeoPhys-Guard v2 · Released under MIT License · <a href="https://github.com/fanzhaorui744/GeoPhys-Guard">GitHub</a>
+  </div>
+</footer>
+
+<script src="assets/demo_rooms.js"></script>
+<script>
+// ----- 1. Interactive Concave Room Sandbox -----
+(function() {
+  const rooms = window.DEMO_ROOMS || [];
+  if (!rooms.length) return;
+  const canvas = document.getElementById("sandboxCanvas");
+  const ctx = canvas.getContext("2d");
+  const roomBtns = document.getElementById("roomBtns");
+  const presetBtns = document.getElementById("presetBtns");
+  const sbStatus = document.getElementById("sbStatus");
+  const yawSlider = document.getElementById("yawSlider");
+  const yawReadout = document.getElementById("yawReadout");
+  const roomMeta = document.getElementById("roomMeta");
+
+  let roomIdx = 0;
+  let activePreset = "s0";
+  let targetPose = { x: 0, z: 0, yaw: 0 };
+  let dragging = false;
+
+  function boxCorners(cx, cz, w, d, yaw) {
+    const ux = Math.cos(yaw), uz = -Math.sin(yaw);
+    const vx = Math.sin(yaw), vz = Math.cos(yaw);
+    const hw = 0.5 * w, hd = 0.5 * d;
+    return [
+      [cx - hw * ux - hd * vx, cz - hw * uz - hd * vz],
+      [cx + hw * ux - hd * vx, cz + hw * uz - hd * vz],
+      [cx + hw * ux + hd * vx, cz + hw * uz + hd * vz],
+      [cx - hw * ux + hd * vx, cz - hw * uz + hd * vz]
+    ];
+  }
+
+  function pointInPoly(px, pz, poly) {
+    let inside = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+      if (((yi > pz) !== (yj > pz)) && (px < (xj - xi) * (pz - yi) / ((yj - yi) + 1e-12) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+
+  function segIntersect(a, b, c, d) {
+    const ccw = (p1, p2, p3) => (p3[1] - p1[1]) * (p2[0] - p1[0]) > (p2[1] - p1[1]) * (p3[0] - p1[0]);
+    return (ccw(a, c, d) !== ccw(b, c, d)) && (ccw(a, b, c) !== ccw(a, b, d));
+  }
+
+  function checkOOB(corners, poly) {
+    for (const p of corners) if (!pointInPoly(p[0], p[1], poly)) return true;
+    for (let i = 0; i < 4; i++) {
+      const a = corners[i], b = corners[(i + 1) % 4];
+      for (let j = 0; j < poly.length; j++) {
+        if (segIntersect(a, b, poly[j], poly[(j + 1) % poly.length])) return true;
+      }
+    }
+    return false;
+  }
+
+  function satOverlap(c1, c2) {
+    for (const c of [c1, c2]) {
+      for (let i = 0; i < 2; i++) {
+        const ax = -(c[(i + 1) % 4][1] - c[i][1]);
+        const ay = (c[(i + 1) % 4][0] - c[i][0]);
+        let min1 = Infinity, max1 = -Infinity, min2 = Infinity, max2 = -Infinity;
+        for (const p of c1) { const pr = p[0]*ax + p[1]*ay; min1 = Math.min(min1, pr); max1 = Math.max(max1, pr); }
+        for (const p of c2) { const pr = p[0]*ax + p[1]*ay; min2 = Math.min(min2, pr); max2 = Math.max(max2, pr); }
+        if (max1 <= min2 + 1e-4 || max2 <= min1 + 1e-4) return false;
+      }
+    }
+    return true;
+  }
+
+  function getTransform() {
+    const poly = rooms[roomIdx].polygon;
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const p of poly) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minZ = Math.min(minZ, p[1]); maxZ = Math.max(maxZ, p[1]); }
+    const pad = 42;
+    const scale = Math.min((canvas.width - 2*pad) / Math.max(maxX - minX, 1), (canvas.height - 2*pad) / Math.max(maxZ - minZ, 1));
+    const ox = canvas.width * 0.5 - 0.5 * (minX + maxX) * scale;
+    const oz = canvas.height * 0.5 - 0.5 * (minZ + maxZ) * scale;
+    return { scale, ox, oz };
+  }
+
+  function loadRoom(idx, presetKey) {
+    roomIdx = idx;
+    activePreset = presetKey;
+    const r = rooms[roomIdx];
+    const p = r.presets[presetKey];
+    targetPose = { x: p.x, z: p.z, yaw: p.yaw };
+    const deg = Math.round(p.yaw * 180 / Math.PI);
+    yawSlider.value = deg;
+    yawReadout.textContent = deg + "°";
+    roomMeta.innerHTML = `<strong>${r.room_type}</strong> · ${r.n_vertices} polygon vertices · ${r.floor_area_m2} m² · Target: <strong>${r.target_label}</strong> (${r.target_size.w}m × ${r.target_size.d}m) · Calls: <strong>${p.calls}</strong>`;
+    Array.from(roomBtns.children).forEach((b, i) => b.classList.toggle("active", i === roomIdx));
+    Array.from(presetBtns.children).forEach(b => {
+      b.classList.remove("active", "active-bad", "active-good");
+      if (b.dataset.preset === activePreset) {
+        b.classList.add(activePreset === "s0" ? "active-bad" : (activePreset === "s2v2" ? "active-good" : "active"));
+      }
+    });
+    draw();
+  }
+
+  function draw() {
+    const r = rooms[roomIdx];
+    const tf = getTransform();
+    const toScr = (x, z) => [tf.ox + x * tf.scale, tf.oz + z * tf.scale];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Polygon
+    ctx.beginPath();
+    r.polygon.forEach((pt, i) => {
+      const [sx, sz] = toScr(pt[0], pt[1]);
+      if (i === 0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz);
+    });
+    ctx.closePath();
+    ctx.fillStyle = "#16223b";
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = "#38bdf8";
+    ctx.stroke();
+
+    const tCorners = boxCorners(targetPose.x, targetPose.z, r.target_size.w, r.target_size.d, targetPose.yaw);
+    const oob = checkOOB(tCorners, r.polygon);
+    let colCount = 0;
+
+    // Existing furniture
+    for (const ex of r.existing) {
+      const c = boxCorners(ex.x, ex.z, ex.w, ex.d, ex.yaw);
+      const yOverlap = (Math.min(ex.y + ex.h*0.5, r.presets[activePreset].y + r.target_size.h*0.5) -
+                        Math.max(ex.y - ex.h*0.5, r.presets[activePreset].y - r.target_size.h*0.5)) > 0.02;
+      const hit = yOverlap && satOverlap(tCorners, c);
+      if (hit) colCount++;
+      ctx.beginPath();
+      c.forEach((pt, i) => { const [sx, sz] = toScr(pt[0], pt[1]); if (i===0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
+      ctx.closePath();
+      ctx.fillStyle = hit ? "rgba(239,68,68,0.34)" : "rgba(59,130,246,0.28)";
+      ctx.fill();
+      ctx.lineWidth = hit ? 2 : 1.3;
+      ctx.strokeStyle = hit ? "#f87171" : "#60a5fa";
+      ctx.stroke();
+      const [cx, cz] = toScr(ex.x, ex.z);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "600 10px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText(ex.label.slice(0, 11), cx, cz + 3);
+    }
+
+    // Target object
+    const valid = !oob && colCount === 0;
+    ctx.beginPath();
+    tCorners.forEach((pt, i) => { const [sx, sz] = toScr(pt[0], pt[1]); if (i===0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
+    ctx.closePath();
+    ctx.fillStyle = valid ? "rgba(16,185,129,0.44)" : "rgba(239,68,68,0.45)";
+    ctx.fill();
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = valid ? "#34d399" : "#f87171";
+    ctx.stroke();
+
+    // Forward indicator arrow
+    const [tx, tz] = toScr(targetPose.x, targetPose.z);
+    const fx = Math.sin(targetPose.yaw), fz = Math.cos(targetPose.yaw);
+    ctx.beginPath();
+    ctx.moveTo(tx, tz);
+    ctx.lineTo(tx + fx * 26, tz + fz * 26);
+    ctx.strokeStyle = "#fde047";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 11px sans-serif";
+    ctx.fillText(r.target_label, tx, tz - 6);
+
+    if (valid) {
+      sbStatus.className = "status-box status-ok";
+      sbStatus.textContent = "PASS · STRICT VALID (0 OOB · 0 SAT Collisions)";
+    } else {
+      sbStatus.className = "status-box status-bad";
+      sbStatus.textContent = `REJECTED · ${oob ? "Polygon OOB " : ""}${colCount ? `· ${colCount} SAT Collision(s)` : ""}`;
+    }
+  }
+
+  rooms.forEach((r, idx) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (idx === 0 ? " active" : "");
+    b.textContent = `Room ${idx+1}: ${r.room_type}`;
+    b.onclick = () => loadRoom(idx, activePreset);
+    roomBtns.appendChild(b);
+  });
+
+  Array.from(presetBtns.children).forEach(b => {
+    b.onclick = () => loadRoom(roomIdx, b.dataset.preset);
+  });
+
+  yawSlider.oninput = () => {
+    targetPose.yaw = parseFloat(yawSlider.value) * Math.PI / 180;
+    yawReadout.textContent = yawSlider.value + "°";
+    draw();
+  };
+  document.getElementById("rot90Btn").onclick = () => {
+    let d = Math.round(targetPose.yaw * 180 / Math.PI) + 90;
+    if (d > 180) d -= 360;
+    yawSlider.value = d;
+    yawReadout.textContent = d + "°";
+    targetPose.yaw = d * Math.PI / 180;
+    draw();
+  };
+  document.getElementById("resetBtn").onclick = () => loadRoom(roomIdx, activePreset);
+
+  function canvasToWorld(e) {
+    const rect = canvas.getBoundingClientRect();
+    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const sz = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const tf = getTransform();
+    return [(sx - tf.ox) / tf.scale, (sz - tf.oz) / tf.scale];
+  }
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true;
+    canvas.setPointerCapture(e.pointerId);
+    const [wx, wz] = canvasToWorld(e);
+    targetPose.x = wx; targetPose.z = wz;
+    draw();
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    const [wx, wz] = canvasToWorld(e);
+    targetPose.x = wx; targetPose.z = wz;
+    draw();
+  });
+  canvas.addEventListener("pointerup", () => { dragging = false; });
+
+  loadRoom(0, "s0");
+})();
+
+// ----- 2. Blender 5.2 Before/After Slider -----
+(function() {
+  let bRoom = "002", bBase = "S0";
+  const box = document.getElementById("compareBox");
+  const before = document.getElementById("imgBefore");
+  const after = document.getElementById("imgAfter");
+  const line = document.getElementById("cmpLine");
+  const knob = document.getElementById("cmpKnob");
+  const leftTag = document.getElementById("leftTag");
+  const ctrls = document.getElementById("blControls");
+
+  function updateImgs() {
+    after.src = `assets/blender_renders/b52_${bRoom}_S2v2.png`;
+    before.src = `assets/blender_renders/b52_${bRoom}_${bBase}.png`;
+    leftTag.textContent = bBase === "S0" ? "S0 Greedy" : "S1 (BoN-4)";
+  }
+  ctrls.querySelectorAll("[data-room]").forEach(b => b.onclick = () => {
+    bRoom = b.dataset.room;
+    ctrls.querySelectorAll("[data-room]").forEach(x => x.classList.toggle("active", x === b));
+    updateImgs();
+  });
+  ctrls.querySelectorAll("[data-base]").forEach(b => b.onclick = () => {
+    bBase = b.dataset.base;
+    ctrls.querySelectorAll("[data-base]").forEach(x => x.classList.toggle("active", x === b));
+    updateImgs();
+  });
+
+  let split = 50, sliding = false;
+  function setSplit(clientX) {
+    const r = box.getBoundingClientRect();
+    split = Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100));
+    before.style.clipPath = `inset(0 ${100 - split}% 0 0)`;
+    line.style.left = split + "%";
+    knob.style.left = split + "%";
+  }
+  box.addEventListener("pointerdown", e => { sliding = true; box.setPointerCapture(e.pointerId); setSplit(e.clientX); });
+  box.addEventListener("pointermove", e => { if (sliding) setSplit(e.clientX); });
+  box.addEventListener("pointerup", () => { sliding = false; });
+})();
+
+// ----- 3. 4-Tab Visual Benchmark Explorer -----
+(function() {
+  const tabs = [
+    {
+      img: "assets/figures/fig2_cross_scale_pareto.png",
+      stats: [
+        ["100.00% (670/670)", "ReSpace-1.5B census valid vs. 56.27% S0 & 63.73% DiffGradOpt"],
+        ["100.00% on GPT-6.2-sol", "1.27 calls vs. LayoutVLM 61.33% & Holodeck-DFS 88.00%"],
+        ["100.00% 2 cm Voxel", "Zero violation volume across 150 aligned single-step rooms"]
+      ]
+    },
+    {
+      img: "assets/figures/fig3_sys2_vs_directproj_semantics.png",
+      stats: [
+        ["65.00% vs. 43.21%", "Functional orientation accuracy on 145 hard rescues (p=0.00028)"],
+        ["86.21% vs. 77.93%", "Ergonomic pair compliance vs. 1-call DirectProj (p=0.0357)"],
+        ["68.0% VLM Win Rate", "51 vs. 24 consistent wins across 180 AB+BA blind judge calls (p=0.00244)"]
+      ]
+    },
+    {
+      img: "assets/figures/fig4_rollout_survival_and_posthoc.png",
+      stats: [
+        ["100.00% vs. 0.00%", "100-room ReSpace 12-step rollout (ModeB vs. unguarded ModeA)"],
+        ["70.00% PostHoc SE(2)", "Post-hoc repair fails 30% & shifts furniture 3.34m (25.71% disrupt)"],
+        ["15.48% Pair Disrupt", "Significant semantic preservation vs. post-hoc SE(2) (p=8.02e-6)"]
+      ]
+    },
+    {
+      img: "assets/figures/fig5_lora_distillation_closedloop.png",
+      stats: [
+        ["Zero Data Leakage", "Purged 1,105 house UUID & 612 polygon hash overlaps across splits"],
+        ["-18.22% Sys2 Calls", "Verifier-DPO cuts total guarded calls 1.97 -> 1.80 (p=2.23e-4)"],
+        ["-33.78% Fallback / 1.32×", "Projection rate drops 22.09% -> 14.63% (p=2.53e-6) at 100% valid"]
+      ]
+    },
+    {
+      img: "assets/figures/fig6_blender52_and_voxel_audit.png",
+      stats: [
+        ["100.00% 2cm Voxel", "Single-step violation drops 63.1 L (S0) -> 0.0 L (Ours); 683× rollout drop"],
+        ["96.0% Blender 5.2 / 13.0×", "Boolean mesh overlap drops 430.9 L -> 33.1 L with 0% furniture hits"],
+        ["Blind Judge & Audit", "Paired real Blender 5.2.3 LTS multi-part mesh plate confirms physical clearances"]
+      ]
+    }
+  ];
+  const bar = document.getElementById("tabBar");
+  const content = document.getElementById("tabContent");
+  function renderTab(i) {
+    const t = tabs[i];
+    bar.querySelectorAll(".chip").forEach((b, j) => b.classList.toggle("active", i === j));
+    content.innerHTML = `<img src="${t.img}" alt="Benchmark Chart"/><div class="metric-strip">${
+      t.stats.map(s => `<div class="metric-mini"><strong>${s[0]}</strong>${s[1]}</div>`).join("")
+    }</div>`;
+  }
+  bar.querySelectorAll(".chip").forEach(b => b.onclick = () => renderTab(parseInt(b.dataset.tab, 10)));
+  renderTab(0);
+})();
+
+function copyPre(id, btn) {
+  navigator.clipboard.writeText(document.getElementById(id).textContent);
+  btn.textContent = "Copied!";
+  setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+}
+</script>
+</body>
+</html>
