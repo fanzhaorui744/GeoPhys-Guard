@@ -201,6 +201,7 @@ class GateReport:
     passed: bool = False
     passed_strict: bool = False
     cpu_verify_ms: float = 0.0
+    scale_xy_applied: float = 1.0
 
     def violation_score(self) -> float:
         if not self.syntax_valid:
@@ -231,6 +232,7 @@ class GateReport:
             "passed": self.passed,
             "passed_strict": self.passed_strict,
             "cpu_verify_ms": round(self.cpu_verify_ms, 4),
+            "scale_xy_applied": round(self.scale_xy_applied, 4),
         }
 
 
@@ -277,6 +279,11 @@ class PluginConfig:
     enable_walkability_gate: bool = False
     min_walkway_radius_m: float = 0.22
     enable_safe_parse_fallback: bool = True
+    map_metric_mode: str = "full_cov"  # "equal" | "diag" | "full_cov"
+    cov_shrinkage_alpha: float = 0.25
+    cov_reg_eps_m2: float = 0.0004
+    allow_scale_shrink: bool = False
+    incremental_local_optimizer: str = "Powell"  # "Powell" | "Nelder-Mead"
     alpha_cat: Dict[str, float] = field(default_factory=lambda: dict(DEFAULT_ALPHA_CAT))
     alpha_band: Dict[str, Tuple[float, float]] = field(default_factory=lambda: dict(DEFAULT_ALPHA_BAND))
 

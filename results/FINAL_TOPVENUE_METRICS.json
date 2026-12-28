@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T10:32:42",
-  "paper_scope": "Non-rectangular complex indoor 3D layout generation; HoloCode placed strictly in Cross-Task Stress Test.",
+  "generated_at": "2026-12-28T10:25:13",
+  "paper_scope": "Non-rectangular complex indoor 3D layout generation (strictly excluding Exp 2 Sand3D); HoloCode placed strictly in Cross-Task Stress Test.",
   "benchmark_670_census": {
     "n_rooms": 670,
     "n_s0_fail_strict": 293,
@@ -2883,6 +2883,2624 @@
       "M3_from_M1_vs_M1": {
         "mean_diff": 0.00287,
         "p_value": 0.054991306150951914
+      }
+    }
+  },
+  "exp8_rigor_ablations": {
+    "exp8a_fixed_size_670": {
+      "n_rooms": 670,
+      "S0_DirectProj": {
+        "rigid_fixed_size": {
+          "valid_count": 662,
+          "strict_valid_pct": 98.81,
+          "wilson_ci95_pct": [
+            97.66,
+            99.39
+          ],
+          "unsolved_without_shrink_ids": [
+            75,
+            177,
+            192,
+            250,
+            261,
+            291,
+            593
+          ]
+        },
+        "with_optional_xy_shrink_fallback": {
+          "valid_count": 669,
+          "strict_valid_pct": 99.85,
+          "n_rooms_shrunk": 8,
+          "shrunk_scene_indices": [
+            58,
+            75,
+            177,
+            192,
+            250,
+            261,
+            291,
+            593
+          ],
+          "rescued_by_powell_rigid": 1
+        },
+        "details": [
+          {
+            "scene_idx": 58,
+            "desc": "Modern minimalist king-size platform bed with a low profile wooden frame, featuring a simple white quadrilateral headboard and tan bedding.",
+            "orig_size": [
+              1.54,
+              0.88,
+              2.21
+            ],
+            "shrunk_size": [
+              1.386,
+              0.88,
+              1.989
+            ],
+            "rigid_strict_valid": true,
+            "rigid_oob": false,
+            "rigid_col": false,
+            "rigid_walkable": true
+          },
+          {
+            "scene_idx": 75,
+            "desc": "Modern contemporary kid's bed with upholstered headboard, floral pillows, and polka dot duvet in soft beige, pink, and green tones.",
+            "orig_size": [
+              1.98,
+              1.27,
+              2.06
+            ],
+            "shrunk_size": [
+              1.782,
+              1.27,
+              1.854
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": true,
+            "rigid_walkable": true
+          },
+          {
+            "scene_idx": 177,
+            "desc": "Modern king-size bed with light gray upholstery, geometric and character pillows, and blue-striped blanket.",
+            "orig_size": [
+              2.02,
+              0.85,
+              2.28
+            ],
+            "shrunk_size": [
+              1.616,
+              0.85,
+              1.824
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": true,
+            "rigid_walkable": false
+          },
+          {
+            "scene_idx": 192,
+            "desc": "A rustic-modern white wooden TV stand with four glass-paneled doors, shelving, and classic knob handles.",
+            "orig_size": [
+              1.91,
+              0.63,
+              0.51
+            ],
+            "shrunk_size": [
+              1.719,
+              0.63,
+              0.459
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": true,
+            "rigid_col": true,
+            "rigid_walkable": true
+          },
+          {
+            "scene_idx": 250,
+            "desc": "This modern minimalist light brown wooden coffee table features a unique hexagonal shape with tiered design and complementary heights, perfect for compact spaces.",
+            "orig_size": [
+              2.5,
+              0.55,
+              1.0
+            ],
+            "shrunk_size": [
+              2.25,
+              0.55,
+              0.9
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": false,
+            "rigid_walkable": false
+          },
+          {
+            "scene_idx": 261,
+            "desc": "Gray modern loveseat with wooden legs, featuring clean lines and decorative multicolor throw pillows for a stylish, comfortable seating option.",
+            "orig_size": [
+              3.04,
+              1.04,
+              1.66
+            ],
+            "shrunk_size": [
+              2.584,
+              1.04,
+              1.411
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": false,
+            "rigid_walkable": false
+          },
+          {
+            "scene_idx": 291,
+            "desc": "Modern dark gray L-shaped sofa with fabric upholstery and wooden legs featuring modular sections and a minimalistic low-profile design.",
+            "orig_size": [
+              2.96,
+              0.86,
+              1.82
+            ],
+            "shrunk_size": [
+              2.664,
+              0.86,
+              1.638
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": true,
+            "rigid_walkable": false
+          },
+          {
+            "scene_idx": 593,
+            "desc": "A modern three-seat sofa with a wood frame, fabric upholstery, numerous cushions, and bolster pillows featuring clean lines and a rectangular shape.",
+            "orig_size": [
+              3.06,
+              0.79,
+              1.71
+            ],
+            "shrunk_size": [
+              2.448,
+              0.79,
+              1.368
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": true,
+            "rigid_walkable": true
+          }
+        ]
+      },
+      "GeoPhys_Guard": {
+        "rigid_fixed_size": {
+          "valid_count": 666,
+          "strict_valid_pct": 99.4,
+          "wilson_ci95_pct": [
+            98.48,
+            99.77
+          ],
+          "unsolved_without_shrink_ids": [
+            26,
+            177,
+            192,
+            291
+          ]
+        },
+        "with_optional_xy_shrink_fallback": {
+          "valid_count": 670,
+          "strict_valid_pct": 100.0,
+          "n_rooms_shrunk": 6,
+          "shrunk_scene_indices": [
+            26,
+            58,
+            86,
+            177,
+            192,
+            291
+          ],
+          "rescued_by_powell_rigid": 2
+        },
+        "details": [
+          {
+            "scene_idx": 26,
+            "desc": "This modern minimalist three-tiered wood bookcase features open shelving and simple angled legs for a compact, lightweight look.",
+            "orig_size": [
+              2.7,
+              2.3,
+              0.41
+            ],
+            "shrunk_size": [
+              2.43,
+              2.3,
+              0.369
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": true,
+            "rigid_col": false,
+            "rigid_walkable": true,
+            "rigid_sat_pen_m": 0.0,
+            "rigid_oob_pen_m": 0.0
+          },
+          {
+            "scene_idx": 58,
+            "desc": "Modern minimalist king-size platform bed with a low profile wooden frame, featuring a simple white quadrilateral headboard and tan bedding.",
+            "orig_size": [
+              1.54,
+              0.88,
+              2.21
+            ],
+            "shrunk_size": [
+              1.386,
+              0.88,
+              1.989
+            ],
+            "rigid_strict_valid": true,
+            "rigid_oob": false,
+            "rigid_col": false,
+            "rigid_walkable": true,
+            "rigid_sat_pen_m": 0.0,
+            "rigid_oob_pen_m": 0.0
+          },
+          {
+            "scene_idx": 86,
+            "desc": "Classic-modern white wooden wardrobe with decorative carving, metal handles, three doors, and two drawers.",
+            "orig_size": [
+              1.56,
+              2.55,
+              0.694
+            ],
+            "shrunk_size": [
+              1.404,
+              2.55,
+              0.6246
+            ],
+            "rigid_strict_valid": true,
+            "rigid_oob": false,
+            "rigid_col": false,
+            "rigid_walkable": true,
+            "rigid_sat_pen_m": 0.0,
+            "rigid_oob_pen_m": 0.0
+          },
+          {
+            "scene_idx": 177,
+            "desc": "Modern king-size bed with light gray upholstery, geometric and character pillows, and blue-striped blanket.",
+            "orig_size": [
+              2.0,
+              0.97,
+              2.08
+            ],
+            "shrunk_size": [
+              1.7,
+              0.97,
+              1.768
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": true,
+            "rigid_col": true,
+            "rigid_walkable": false,
+            "rigid_sat_pen_m": 0.1153,
+            "rigid_oob_pen_m": 0.0097
+          },
+          {
+            "scene_idx": 192,
+            "desc": "A rustic-modern white wooden TV stand with four glass-paneled doors, shelving, and classic knob handles.",
+            "orig_size": [
+              1.91,
+              0.63,
+              0.51
+            ],
+            "shrunk_size": [
+              1.719,
+              0.63,
+              0.459
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": true,
+            "rigid_col": true,
+            "rigid_walkable": true,
+            "rigid_sat_pen_m": 0.02,
+            "rigid_oob_pen_m": 0.045
+          },
+          {
+            "scene_idx": 291,
+            "desc": "Modern dark gray L-shaped sofa with fabric upholstery and wooden legs featuring modular sections and a minimalistic low-profile design.",
+            "orig_size": [
+              2.96,
+              0.86,
+              1.82
+            ],
+            "shrunk_size": [
+              2.664,
+              0.86,
+              1.638
+            ],
+            "rigid_strict_valid": false,
+            "rigid_oob": false,
+            "rigid_col": true,
+            "rigid_walkable": false,
+            "rigid_sat_pen_m": 0.115,
+            "rigid_oob_pen_m": 0.0
+          }
+        ]
+      }
+    },
+    "exp8b_disentangle_and_map": {
+      "disentanglement_293_s0_failures": {
+        "sys2_rescued_145_pure_resampling": {
+          "n_rooms": 145,
+          "n_orientation_applicable": 80,
+          "n_wall_back_applicable": 40,
+          "S0_DirectProj_v2": {
+            "n_total": 145,
+            "n_floor_targets": 81,
+            "ergonomic_pair_compliance_rate": 0.7793,
+            "ergonomic_pair_count": "113/145",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4463,
+            "functional_pair_dist_l1_to_gt_median_m": 0.16,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.0819,
+            "wall_back_align_rate": 0.6,
+            "wall_back_n": 40,
+            "wall_back_err_mean_deg": 45.73,
+            "partner_facing_align_rate": 0.4545,
+            "partner_facing_n": 11,
+            "partner_facing_err_mean_deg": 59.99,
+            "functional_orientation_ok_rate": 0.4321,
+            "functional_orientation_n": 81,
+            "functional_orientation_err_mean_deg": 61.75,
+            "min_neighbor_clearance_mean_m": 0.3205,
+            "min_neighbor_clearance_median_m": 0.0907,
+            "min_neighbor_clearance_iqr_m": [
+              0.05,
+              0.28
+            ],
+            "jammed_flush_rate_floor": 0.0864,
+            "corner_crowding_rate_floor": 0.0494
+          },
+          "S2_v2": {
+            "n_total": 145,
+            "n_floor_targets": 80,
+            "ergonomic_pair_compliance_rate": 0.8621,
+            "ergonomic_pair_count": "125/145",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.3708,
+            "functional_pair_dist_l1_to_gt_median_m": 0.1181,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.107,
+            "wall_back_align_rate": 0.8537,
+            "wall_back_n": 41,
+            "wall_back_err_mean_deg": 16.09,
+            "partner_facing_align_rate": 0.75,
+            "partner_facing_n": 12,
+            "partner_facing_err_mean_deg": 30.16,
+            "functional_orientation_ok_rate": 0.65,
+            "functional_orientation_n": 80,
+            "functional_orientation_err_mean_deg": 39.82,
+            "min_neighbor_clearance_mean_m": 0.5665,
+            "min_neighbor_clearance_median_m": 0.2646,
+            "min_neighbor_clearance_iqr_m": [
+              0.085,
+              0.7475
+            ],
+            "jammed_flush_rate_floor": 0.0375,
+            "corner_crowding_rate_floor": 0.0875
+          },
+          "paired_tests": {
+            "mcnemar_ergonomic": {
+              "n": 145,
+              "n11": 105,
+              "n10_a_only": 20,
+              "n01_b_only": 8,
+              "n00": 12,
+              "discordant": 28,
+              "rate_a": 0.86207,
+              "rate_b": 0.77931,
+              "diff": 0.08276,
+              "p_value": 0.03569813817739487
+            },
+            "mcnemar_orientation_ok": {
+              "n": 80,
+              "n11": 31,
+              "n10_a_only": 21,
+              "n01_b_only": 3,
+              "n00": 25,
+              "discordant": 24,
+              "rate_a": 0.65,
+              "rate_b": 0.425,
+              "diff": 0.225,
+              "p_value": 0.0002771615982055664
+            },
+            "wilcoxon_orientation_err_deg": {
+              "n_pairs": 80,
+              "n_nonzero": 39,
+              "mean_diff": -22.70419,
+              "median_diff": 0.0,
+              "stat": 185.0,
+              "p_value": 0.0035310032399138436
+            },
+            "mcnemar_wall_back": {
+              "n": 40,
+              "n11": 21,
+              "n10_a_only": 13,
+              "n01_b_only": 3,
+              "n00": 3,
+              "discordant": 16,
+              "rate_a": 0.85,
+              "rate_b": 0.6,
+              "diff": 0.25,
+              "p_value": 0.021270751953125
+            }
+          }
+        },
+        "entered_projection_148_projected": {
+          "n_rooms": 148,
+          "n_orientation_applicable": 115,
+          "n_wall_back_applicable": 44,
+          "S0_DirectProj_v2": {
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.777,
+            "ergonomic_pair_count": "115/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4475,
+            "functional_pair_dist_l1_to_gt_median_m": 0.3335,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.239,
+            "wall_back_align_rate": 0.6444,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 47.51,
+            "partner_facing_align_rate": 0.5833,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 56.06,
+            "functional_orientation_ok_rate": 0.6087,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 51.46,
+            "min_neighbor_clearance_mean_m": 0.1132,
+            "min_neighbor_clearance_median_m": 0.0575,
+            "min_neighbor_clearance_iqr_m": [
+              0.025,
+              0.1285
+            ],
+            "jammed_flush_rate_floor": 0.087,
+            "corner_crowding_rate_floor": 0.0609
+          },
+          "S2_v2": {
+            "n_total": 148,
+            "n_floor_targets": 116,
+            "ergonomic_pair_compliance_rate": 0.7905,
+            "ergonomic_pair_count": "117/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4531,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2712,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.1902,
+            "wall_back_align_rate": 0.6383,
+            "wall_back_n": 47,
+            "wall_back_err_mean_deg": 45.2,
+            "partner_facing_align_rate": 0.5833,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 57.65,
+            "functional_orientation_ok_rate": 0.6121,
+            "functional_orientation_n": 116,
+            "functional_orientation_err_mean_deg": 52.15,
+            "min_neighbor_clearance_mean_m": 0.1461,
+            "min_neighbor_clearance_median_m": 0.07,
+            "min_neighbor_clearance_iqr_m": [
+              0.0293,
+              0.1463
+            ],
+            "jammed_flush_rate_floor": 0.0948,
+            "corner_crowding_rate_floor": 0.0776
+          },
+          "paired_tests": {
+            "mcnemar_ergonomic": {
+              "n": 148,
+              "n11": 105,
+              "n10_a_only": 12,
+              "n01_b_only": 10,
+              "n00": 21,
+              "discordant": 22,
+              "rate_a": 0.79054,
+              "rate_b": 0.77703,
+              "diff": 0.01351,
+              "p_value": 0.8318119049072266
+            },
+            "mcnemar_orientation_ok": {
+              "n": 115,
+              "n11": 64,
+              "n10_a_only": 6,
+              "n01_b_only": 6,
+              "n00": 39,
+              "discordant": 12,
+              "rate_a": 0.6087,
+              "rate_b": 0.6087,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_orientation_err_deg": {
+              "n_pairs": 115,
+              "n_nonzero": 28,
+              "mean_diff": 1.1499,
+              "median_diff": 0.0,
+              "stat": 175.5,
+              "p_value": 0.551873967051506
+            },
+            "mcnemar_wall_back": {
+              "n": 44,
+              "n11": 25,
+              "n10_a_only": 4,
+              "n01_b_only": 3,
+              "n00": 12,
+              "discordant": 7,
+              "rate_a": 0.65909,
+              "rate_b": 0.63636,
+              "diff": 0.02273,
+              "p_value": 1.0
+            }
+          }
+        },
+        "all_s0_fail_293": {
+          "n_rooms": 293,
+          "n_orientation_applicable": 195,
+          "n_wall_back_applicable": 84,
+          "S0_DirectProj_v2": {
+            "n_total": 293,
+            "n_floor_targets": 196,
+            "ergonomic_pair_compliance_rate": 0.7782,
+            "ergonomic_pair_count": "228/293",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4469,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2452,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.1553,
+            "wall_back_align_rate": 0.6235,
+            "wall_back_n": 85,
+            "wall_back_err_mean_deg": 46.67,
+            "partner_facing_align_rate": 0.5532,
+            "partner_facing_n": 47,
+            "partner_facing_err_mean_deg": 56.98,
+            "functional_orientation_ok_rate": 0.5357,
+            "functional_orientation_n": 196,
+            "functional_orientation_err_mean_deg": 55.71,
+            "min_neighbor_clearance_mean_m": 0.1989,
+            "min_neighbor_clearance_median_m": 0.0672,
+            "min_neighbor_clearance_iqr_m": [
+              0.03,
+              0.1704
+            ],
+            "jammed_flush_rate_floor": 0.0867,
+            "corner_crowding_rate_floor": 0.0561
+          },
+          "S2_v2": {
+            "n_total": 293,
+            "n_floor_targets": 196,
+            "ergonomic_pair_compliance_rate": 0.8259,
+            "ergonomic_pair_count": "242/293",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4124,
+            "functional_pair_dist_l1_to_gt_median_m": 0.175,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.1249,
+            "wall_back_align_rate": 0.7386,
+            "wall_back_n": 88,
+            "wall_back_err_mean_deg": 31.64,
+            "partner_facing_align_rate": 0.625,
+            "partner_facing_n": 48,
+            "partner_facing_err_mean_deg": 50.78,
+            "functional_orientation_ok_rate": 0.6276,
+            "functional_orientation_n": 196,
+            "functional_orientation_err_mean_deg": 47.12,
+            "min_neighbor_clearance_mean_m": 0.3177,
+            "min_neighbor_clearance_median_m": 0.1103,
+            "min_neighbor_clearance_iqr_m": [
+              0.0381,
+              0.3275
+            ],
+            "jammed_flush_rate_floor": 0.0714,
+            "corner_crowding_rate_floor": 0.0816
+          },
+          "paired_tests": {
+            "mcnemar_ergonomic": {
+              "n": 293,
+              "n11": 210,
+              "n10_a_only": 32,
+              "n01_b_only": 18,
+              "n00": 33,
+              "discordant": 50,
+              "rate_a": 0.82594,
+              "rate_b": 0.77816,
+              "diff": 0.04778,
+              "p_value": 0.06490864707227217
+            },
+            "mcnemar_orientation_ok": {
+              "n": 195,
+              "n11": 95,
+              "n10_a_only": 27,
+              "n01_b_only": 9,
+              "n00": 64,
+              "discordant": 36,
+              "rate_a": 0.62564,
+              "rate_b": 0.53333,
+              "diff": 0.09231,
+              "p_value": 0.00393317302223295
+            },
+            "wilcoxon_orientation_err_deg": {
+              "n_pairs": 195,
+              "n_nonzero": 67,
+              "mean_diff": -8.63639,
+              "median_diff": 0.0,
+              "stat": 832.5,
+              "p_value": 0.055056183925880374
+            },
+            "mcnemar_wall_back": {
+              "n": 84,
+              "n11": 46,
+              "n10_a_only": 17,
+              "n01_b_only": 6,
+              "n00": 15,
+              "discordant": 23,
+              "rate_a": 0.75,
+              "rate_b": 0.61905,
+              "diff": 0.13095,
+              "p_value": 0.03468966484069824
+            }
+          }
+        }
+      },
+      "map_metric_ablation_148": {
+        "n_projected_cohort": 148,
+        "n_rooms_with_valid_fresh_k3_draw": 29,
+        "variants": {
+          "DirectProj_FixedSize": {
+            "n_rooms": 148,
+            "strict_valid_count": 144,
+            "strict_valid_pct": 97.3,
+            "n_shrunk": 0,
+            "mean_gt_xz_dist_m": 1.4803,
+            "mean_disp_m": 0.6954,
+            "mean_cpu_ms": 547.81,
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.7703,
+            "ergonomic_pair_count": "114/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4435,
+            "functional_pair_dist_l1_to_gt_median_m": 0.3283,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.2431,
+            "wall_back_align_rate": 0.6222,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 49.51,
+            "partner_facing_align_rate": 0.5833,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 55.69,
+            "functional_orientation_ok_rate": 0.6,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 53.02,
+            "min_neighbor_clearance_mean_m": 0.1106,
+            "min_neighbor_clearance_median_m": 0.055,
+            "min_neighbor_clearance_iqr_m": [
+              0.0201,
+              0.125
+            ],
+            "jammed_flush_rate_floor": 0.0957,
+            "corner_crowding_rate_floor": 0.0696
+          },
+          "MAP_EqualWeight": {
+            "n_rooms": 148,
+            "strict_valid_count": 144,
+            "strict_valid_pct": 97.3,
+            "n_shrunk": 0,
+            "mean_gt_xz_dist_m": 1.539,
+            "mean_disp_m": 0.5318,
+            "mean_cpu_ms": 502.44,
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.777,
+            "ergonomic_pair_count": "115/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.3882,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2403,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.2013,
+            "wall_back_align_rate": 0.6889,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 43.87,
+            "partner_facing_align_rate": 0.6389,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 47.94,
+            "functional_orientation_ok_rate": 0.6348,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 49.46,
+            "min_neighbor_clearance_mean_m": 0.1647,
+            "min_neighbor_clearance_median_m": 0.0657,
+            "min_neighbor_clearance_iqr_m": [
+              0.0329,
+              0.1436
+            ],
+            "jammed_flush_rate_floor": 0.0435,
+            "corner_crowding_rate_floor": 0.0696
+          },
+          "MAP_DiagCov": {
+            "n_rooms": 148,
+            "strict_valid_count": 144,
+            "strict_valid_pct": 97.3,
+            "n_shrunk": 0,
+            "mean_gt_xz_dist_m": 1.3905,
+            "mean_disp_m": 0.9217,
+            "mean_cpu_ms": 519.76,
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.75,
+            "ergonomic_pair_count": "111/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4193,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2956,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.2476,
+            "wall_back_align_rate": 0.6222,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 44.91,
+            "partner_facing_align_rate": 0.6667,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 43.18,
+            "functional_orientation_ok_rate": 0.6,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 50.31,
+            "min_neighbor_clearance_mean_m": 0.1223,
+            "min_neighbor_clearance_median_m": 0.058,
+            "min_neighbor_clearance_iqr_m": [
+              0.025,
+              0.1425
+            ],
+            "jammed_flush_rate_floor": 0.0696,
+            "corner_crowding_rate_floor": 0.0609
+          },
+          "MAP_FullCov": {
+            "n_rooms": 148,
+            "strict_valid_count": 144,
+            "strict_valid_pct": 97.3,
+            "n_shrunk": 0,
+            "mean_gt_xz_dist_m": 1.4296,
+            "mean_disp_m": 0.8781,
+            "mean_cpu_ms": 526.63,
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.7568,
+            "ergonomic_pair_count": "112/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.4093,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2959,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.242,
+            "wall_back_align_rate": 0.6222,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 42.91,
+            "partner_facing_align_rate": 0.6667,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 39.76,
+            "functional_orientation_ok_rate": 0.6,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 48.47,
+            "min_neighbor_clearance_mean_m": 0.1186,
+            "min_neighbor_clearance_median_m": 0.06,
+            "min_neighbor_clearance_iqr_m": [
+              0.0275,
+              0.1425
+            ],
+            "jammed_flush_rate_floor": 0.0783,
+            "corner_crowding_rate_floor": 0.0696
+          },
+          "MAP_FullCov_ShrinkOpt": {
+            "n_rooms": 148,
+            "strict_valid_count": 147,
+            "strict_valid_pct": 99.32,
+            "n_shrunk": 4,
+            "mean_gt_xz_dist_m": 1.4359,
+            "mean_disp_m": 0.8845,
+            "mean_cpu_ms": 567.63,
+            "n_total": 148,
+            "n_floor_targets": 115,
+            "ergonomic_pair_compliance_rate": 0.7568,
+            "ergonomic_pair_count": "112/148",
+            "functional_pair_dist_l1_to_gt_mean_m": 0.416,
+            "functional_pair_dist_l1_to_gt_median_m": 0.2984,
+            "functional_pair_dist_wasserstein_to_gt_m": 0.2405,
+            "wall_back_align_rate": 0.6222,
+            "wall_back_n": 45,
+            "wall_back_err_mean_deg": 42.91,
+            "partner_facing_align_rate": 0.6667,
+            "partner_facing_n": 36,
+            "partner_facing_err_mean_deg": 40.09,
+            "functional_orientation_ok_rate": 0.6,
+            "functional_orientation_n": 115,
+            "functional_orientation_err_mean_deg": 48.47,
+            "min_neighbor_clearance_mean_m": 0.1188,
+            "min_neighbor_clearance_median_m": 0.06,
+            "min_neighbor_clearance_iqr_m": [
+              0.0275,
+              0.1425
+            ],
+            "jammed_flush_rate_floor": 0.0696,
+            "corner_crowding_rate_floor": 0.0609
+          }
+        },
+        "paired_tests": {
+          "MAP_FullCov_vs_DirectProj_FixedSize": {
+            "mcnemar_strict_valid": {
+              "n": 148,
+              "n11": 144,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 4,
+              "discordant": 0,
+              "rate_a": 0.97297,
+              "rate_b": 0.97297,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_ergonomic": {
+              "n": 148,
+              "n11": 101,
+              "n10_a_only": 11,
+              "n01_b_only": 13,
+              "n00": 23,
+              "discordant": 24,
+              "rate_a": 0.75676,
+              "rate_b": 0.77027,
+              "diff": -0.01351,
+              "p_value": 0.8388197422027588
+            },
+            "mcnemar_orientation_ok": {
+              "n": 114,
+              "n11": 62,
+              "n10_a_only": 7,
+              "n01_b_only": 7,
+              "n00": 38,
+              "discordant": 14,
+              "rate_a": 0.60526,
+              "rate_b": 0.60526,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_gt_xz_dist": {
+              "n_pairs": 148,
+              "n_nonzero": 130,
+              "mean_diff": -0.05073,
+              "median_diff": -0.0002,
+              "stat": 3573.0,
+              "p_value": 0.11170744544600661
+            },
+            "wilcoxon_orientation_err": {
+              "n_pairs": 114,
+              "n_nonzero": 38,
+              "mean_diff": -3.96891,
+              "median_diff": 0.0,
+              "stat": 340.0,
+              "p_value": 0.6670023124461295
+            }
+          },
+          "MAP_FullCov_vs_MAP_EqualWeight": {
+            "mcnemar_strict_valid": {
+              "n": 148,
+              "n11": 144,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 4,
+              "discordant": 0,
+              "rate_a": 0.97297,
+              "rate_b": 0.97297,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_ergonomic": {
+              "n": 148,
+              "n11": 105,
+              "n10_a_only": 7,
+              "n01_b_only": 10,
+              "n00": 26,
+              "discordant": 17,
+              "rate_a": 0.75676,
+              "rate_b": 0.77703,
+              "diff": -0.02027,
+              "p_value": 0.629058837890625
+            },
+            "mcnemar_orientation_ok": {
+              "n": 115,
+              "n11": 66,
+              "n10_a_only": 3,
+              "n01_b_only": 7,
+              "n00": 39,
+              "discordant": 10,
+              "rate_a": 0.6,
+              "rate_b": 0.63478,
+              "diff": -0.03478,
+              "p_value": 0.34375
+            },
+            "wilcoxon_gt_xz_dist": {
+              "n_pairs": 148,
+              "n_nonzero": 125,
+              "mean_diff": -0.10934,
+              "median_diff": 0.0,
+              "stat": 3469.0,
+              "p_value": 0.2483560854593202
+            },
+            "wilcoxon_orientation_err": {
+              "n_pairs": 115,
+              "n_nonzero": 31,
+              "mean_diff": -0.99002,
+              "median_diff": 0.0,
+              "stat": 240.0,
+              "p_value": 0.8848088048398495
+            }
+          },
+          "MAP_FullCov_vs_MAP_DiagCov": {
+            "mcnemar_strict_valid": {
+              "n": 148,
+              "n11": 144,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 4,
+              "discordant": 0,
+              "rate_a": 0.97297,
+              "rate_b": 0.97297,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_ergonomic": {
+              "n": 148,
+              "n11": 111,
+              "n10_a_only": 1,
+              "n01_b_only": 0,
+              "n00": 36,
+              "discordant": 1,
+              "rate_a": 0.75676,
+              "rate_b": 0.75,
+              "diff": 0.00676,
+              "p_value": 1.0
+            },
+            "mcnemar_orientation_ok": {
+              "n": 115,
+              "n11": 69,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 46,
+              "discordant": 0,
+              "rate_a": 0.6,
+              "rate_b": 0.6,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_gt_xz_dist": {
+              "n_pairs": 148,
+              "n_nonzero": 16,
+              "mean_diff": 0.03913,
+              "median_diff": 0.0,
+              "stat": 66.0,
+              "p_value": 0.93988037109375
+            },
+            "wilcoxon_orientation_err": {
+              "n_pairs": 115,
+              "n_nonzero": 5,
+              "mean_diff": -1.84386,
+              "median_diff": 0.0,
+              "stat": 3.0,
+              "p_value": 0.3125
+            }
+          }
+        }
+      }
+    },
+    "exp8c_rollout_unconfounded": {
+      "respace_100": {
+        "n_total": 100,
+        "n_matched_complete_in_modeA": 70,
+        "all_rooms": {
+          "ModeA_Unguarded": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 100,
+              "rate": 0.7,
+              "pct": 70.0,
+              "wilson_ci95": [
+                0.60415,
+                0.78105
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 2,
+              "n": 100,
+              "rate": 0.02,
+              "pct": 2.0,
+              "wilson_ci95": [
+                0.0055,
+                0.07001
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 0,
+              "n": 100,
+              "rate": 0.0,
+              "pct": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.03699
+              ]
+            },
+            "walkable_ok_rate": 0.98,
+            "mean_missing_objects": 0.34,
+            "mean_oob_objects": 1.73,
+            "mean_colliding_pairs": 3.87,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.302,
+            "ergonomic_compliance_rate": 0.698,
+            "functional_orientation_ok_rate": 0.617,
+            "neighbor_clearance_mean_m": 0.2152,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 31.76
+          },
+          "ModeA_PostHoc_GradMAP": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 100,
+              "rate": 0.7,
+              "pct": 70.0,
+              "wilson_ci95": [
+                0.60415,
+                0.78105
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 5,
+              "n": 100,
+              "rate": 0.05,
+              "pct": 5.0,
+              "wilson_ci95": [
+                0.02154,
+                0.11175
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 1,
+              "n": 100,
+              "rate": 0.01,
+              "pct": 1.0,
+              "wilson_ci95": [
+                0.00177,
+                0.05449
+              ]
+            },
+            "walkable_ok_rate": 0.97,
+            "mean_missing_objects": 0.34,
+            "mean_oob_objects": 0.29,
+            "mean_colliding_pairs": 4.16,
+            "cum_posthoc_displacement_mean_m": 1.1347,
+            "functional_pair_disruption_rate": 0.2198,
+            "ergonomic_compliance_rate": 0.7802,
+            "functional_orientation_ok_rate": 0.6345,
+            "neighbor_clearance_mean_m": 0.1966,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 31.89
+          },
+          "ModeA_PostHoc_FullSE2_Orig": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 100,
+              "rate": 0.7,
+              "pct": 70.0,
+              "wilson_ci95": [
+                0.60415,
+                0.78105
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 70,
+              "n": 100,
+              "rate": 0.7,
+              "pct": 70.0,
+              "wilson_ci95": [
+                0.60415,
+                0.78105
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.34,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 3.3317,
+            "functional_pair_disruption_rate": 0.2627,
+            "ergonomic_compliance_rate": 0.7373,
+            "functional_orientation_ok_rate": 0.5574,
+            "neighbor_clearance_mean_m": 0.2695,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 35.92
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_Rigid": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 91,
+              "n": 100,
+              "rate": 0.91,
+              "pct": 91.0,
+              "wilson_ci95": [
+                0.83774,
+                0.95193
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 91,
+              "n": 100,
+              "rate": 0.91,
+              "pct": 91.0,
+              "wilson_ci95": [
+                0.83774,
+                0.95193
+              ]
+            },
+            "walkable_ok_rate": 0.98,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.09,
+            "mean_colliding_pairs": 0.09,
+            "cum_posthoc_displacement_mean_m": 3.6929,
+            "functional_pair_disruption_rate": 0.274,
+            "ergonomic_compliance_rate": 0.726,
+            "functional_orientation_ok_rate": 0.5317,
+            "neighbor_clearance_mean_m": 0.246,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 36.33
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_ShrinkOpt": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 99,
+              "n": 100,
+              "rate": 0.99,
+              "pct": 99.0,
+              "wilson_ci95": [
+                0.94551,
+                0.99823
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 99,
+              "n": 100,
+              "rate": 0.99,
+              "pct": 99.0,
+              "wilson_ci95": [
+                0.94551,
+                0.99823
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.01,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 3.46,
+            "functional_pair_disruption_rate": 0.2751,
+            "ergonomic_compliance_rate": 0.7249,
+            "functional_orientation_ok_rate": 0.5382,
+            "neighbor_clearance_mean_m": 0.2543,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 36.58
+          },
+          "ModeB_Incremental_GeoPhys": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1548,
+            "ergonomic_compliance_rate": 0.8452,
+            "functional_orientation_ok_rate": 0.5618,
+            "neighbor_clearance_mean_m": 0.2436,
+            "mean_llm_calls": 21.91,
+            "mean_wall_clock_s": 52.01
+          },
+          "Incremental_DirectProj_Rigid": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 94,
+              "n": 100,
+              "rate": 0.94,
+              "pct": 94.0,
+              "wilson_ci95": [
+                0.87523,
+                0.97221
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 94,
+              "n": 100,
+              "rate": 0.94,
+              "pct": 94.0,
+              "wilson_ci95": [
+                0.87523,
+                0.97221
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.05,
+            "mean_colliding_pairs": 0.09,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1829,
+            "ergonomic_compliance_rate": 0.8171,
+            "functional_orientation_ok_rate": 0.5821,
+            "neighbor_clearance_mean_m": 0.1961,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 32.87
+          },
+          "Incremental_DirectProj_ShrinkOpt": {
+            "n_rooms": 100,
+            "object_completeness_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 100,
+              "n": 100,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.96301,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1831,
+            "ergonomic_compliance_rate": 0.8169,
+            "functional_orientation_ok_rate": 0.5835,
+            "neighbor_clearance_mean_m": 0.1974,
+            "mean_llm_calls": 10.46,
+            "mean_wall_clock_s": 32.87
+          }
+        },
+        "matched_complete_only": {
+          "ModeA_Unguarded": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 0,
+              "n": 70,
+              "rate": 0.0,
+              "pct": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.05202
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 0,
+              "n": 70,
+              "rate": 0.0,
+              "pct": 0.0,
+              "wilson_ci95": [
+                0.0,
+                0.05202
+              ]
+            },
+            "walkable_ok_rate": 0.98571,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 1.8286,
+            "mean_colliding_pairs": 4.0571,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.3001,
+            "ergonomic_compliance_rate": 0.6999,
+            "functional_orientation_ok_rate": 0.6489,
+            "neighbor_clearance_mean_m": 0.1902,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 31.4
+          },
+          "ModeA_PostHoc_GradMAP": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 1,
+              "n": 70,
+              "rate": 0.01429,
+              "pct": 1.43,
+              "wilson_ci95": [
+                0.00253,
+                0.07658
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 1,
+              "n": 70,
+              "rate": 0.01429,
+              "pct": 1.43,
+              "wilson_ci95": [
+                0.00253,
+                0.07658
+              ]
+            },
+            "walkable_ok_rate": 0.97143,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.3571,
+            "mean_colliding_pairs": 4.3714,
+            "cum_posthoc_displacement_mean_m": 1.1724,
+            "functional_pair_disruption_rate": 0.2295,
+            "ergonomic_compliance_rate": 0.7705,
+            "functional_orientation_ok_rate": 0.6625,
+            "neighbor_clearance_mean_m": 0.1689,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 31.53
+          },
+          "ModeA_PostHoc_FullSE2_Orig": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 3.451,
+            "functional_pair_disruption_rate": 0.2563,
+            "ergonomic_compliance_rate": 0.7437,
+            "functional_orientation_ok_rate": 0.5779,
+            "neighbor_clearance_mean_m": 0.2451,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 36.22
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_Rigid": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 65,
+              "n": 70,
+              "rate": 0.92857,
+              "pct": 92.86,
+              "wilson_ci95": [
+                0.84345,
+                0.96911
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 65,
+              "n": 70,
+              "rate": 0.92857,
+              "pct": 92.86,
+              "wilson_ci95": [
+                0.84345,
+                0.96911
+              ]
+            },
+            "walkable_ok_rate": 0.98571,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.1,
+            "mean_colliding_pairs": 0.1143,
+            "cum_posthoc_displacement_mean_m": 3.7353,
+            "functional_pair_disruption_rate": 0.2542,
+            "ergonomic_compliance_rate": 0.7458,
+            "functional_orientation_ok_rate": 0.5687,
+            "neighbor_clearance_mean_m": 0.2318,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 36.12
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_ShrinkOpt": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 3.451,
+            "functional_pair_disruption_rate": 0.2563,
+            "ergonomic_compliance_rate": 0.7437,
+            "functional_orientation_ok_rate": 0.5779,
+            "neighbor_clearance_mean_m": 0.2451,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 36.2
+          },
+          "ModeB_Incremental_GeoPhys": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1433,
+            "ergonomic_compliance_rate": 0.8567,
+            "functional_orientation_ok_rate": 0.5731,
+            "neighbor_clearance_mean_m": 0.2259,
+            "mean_llm_calls": 20.671,
+            "mean_wall_clock_s": 49.43
+          },
+          "Incremental_DirectProj_Rigid": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 66,
+              "n": 70,
+              "rate": 0.94286,
+              "pct": 94.29,
+              "wilson_ci95": [
+                0.86208,
+                0.97756
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 66,
+              "n": 70,
+              "rate": 0.94286,
+              "pct": 94.29,
+              "wilson_ci95": [
+                0.86208,
+                0.97756
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0429,
+            "mean_colliding_pairs": 0.0714,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1616,
+            "ergonomic_compliance_rate": 0.8384,
+            "functional_orientation_ok_rate": 0.5839,
+            "neighbor_clearance_mean_m": 0.1888,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 31.58
+          },
+          "Incremental_DirectProj_ShrinkOpt": {
+            "n_rooms": 70,
+            "object_completeness_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 70,
+              "n": 70,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.94798,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1605,
+            "ergonomic_compliance_rate": 0.8395,
+            "functional_orientation_ok_rate": 0.5811,
+            "neighbor_clearance_mean_m": 0.1898,
+            "mean_llm_calls": 10.086,
+            "mean_wall_clock_s": 31.58
+          }
+        },
+        "paired_tests": {
+          "all_ModeB_vs_PostHoc_Recovery_Rigid": {
+            "mcnemar_joint_valid": {
+              "n": 100,
+              "n11": 91,
+              "n10_a_only": 9,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 9,
+              "rate_a": 1.0,
+              "rate_b": 0.91,
+              "diff": 0.09,
+              "p_value": 0.00390625
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 100,
+              "n11": 91,
+              "n10_a_only": 9,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 9,
+              "rate_a": 1.0,
+              "rate_b": 0.91,
+              "diff": 0.09,
+              "p_value": 0.00390625
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 100,
+              "n_nonzero": 77,
+              "mean_diff": -0.11914,
+              "median_diff": -0.125,
+              "stat": 488.5,
+              "p_value": 2.690499156070909e-07
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 100,
+              "n_nonzero": 79,
+              "mean_diff": 0.03012,
+              "median_diff": 0.0,
+              "stat": 1316.0,
+              "p_value": 0.19693180659011755
+            }
+          },
+          "all_ModeB_vs_PostHoc_Recovery_Shrink": {
+            "mcnemar_joint_valid": {
+              "n": 100,
+              "n11": 99,
+              "n10_a_only": 1,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 1.0,
+              "rate_b": 0.99,
+              "diff": 0.01,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 100,
+              "n11": 99,
+              "n10_a_only": 1,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 1.0,
+              "rate_b": 0.99,
+              "diff": 0.01,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 100,
+              "n_nonzero": 79,
+              "mean_diff": -0.12022,
+              "median_diff": -0.12915,
+              "stat": 534.5,
+              "p_value": 3.222832533740852e-07
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 100,
+              "n_nonzero": 81,
+              "mean_diff": 0.02368,
+              "median_diff": 0.0,
+              "stat": 1471.0,
+              "p_value": 0.3722389790914732
+            }
+          },
+          "matched_complete_ModeB_vs_PostHoc_FullSE2": {
+            "mcnemar_joint_valid": {
+              "n": 70,
+              "n11": 70,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 70,
+              "n11": 70,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 70,
+              "n_nonzero": 52,
+              "mean_diff": -0.11298,
+              "median_diff": -0.12915,
+              "stat": 273.0,
+              "p_value": 0.0001512263221763827
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 70,
+              "n_nonzero": 54,
+              "mean_diff": -0.00484,
+              "median_diff": 0.0,
+              "stat": 696.0,
+              "p_value": 0.6888447074553139
+            }
+          },
+          "all_ModeB_vs_IncDirectProj_Rigid": {
+            "mcnemar_joint_valid": {
+              "n": 100,
+              "n11": 94,
+              "n10_a_only": 6,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 6,
+              "rate_a": 1.0,
+              "rate_b": 0.94,
+              "diff": 0.06,
+              "p_value": 0.03125
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 100,
+              "n11": 94,
+              "n10_a_only": 6,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 6,
+              "rate_a": 1.0,
+              "rate_b": 0.94,
+              "diff": 0.06,
+              "p_value": 0.03125
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 100,
+              "n_nonzero": 69,
+              "mean_diff": -0.02808,
+              "median_diff": 0.0,
+              "stat": 913.5,
+              "p_value": 0.07875239844161624
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 100,
+              "n_nonzero": 78,
+              "mean_diff": -0.0203,
+              "median_diff": 0.0,
+              "stat": 1399.0,
+              "p_value": 0.48087997391182136
+            }
+          },
+          "all_ModeB_vs_IncDirectProj_Shrink": {
+            "mcnemar_joint_valid": {
+              "n": 100,
+              "n11": 100,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 100,
+              "n11": 100,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 100,
+              "n_nonzero": 69,
+              "mean_diff": -0.02822,
+              "median_diff": 0.0,
+              "stat": 917.5,
+              "p_value": 0.0829086282383034
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 100,
+              "n_nonzero": 77,
+              "mean_diff": -0.02166,
+              "median_diff": 0.0,
+              "stat": 1340.0,
+              "p_value": 0.41213454763185053
+            }
+          },
+          "matched_complete_ModeB_vs_IncDirectProj_Rigid": {
+            "mcnemar_joint_valid": {
+              "n": 70,
+              "n11": 66,
+              "n10_a_only": 4,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 4,
+              "rate_a": 1.0,
+              "rate_b": 0.94286,
+              "diff": 0.05714,
+              "p_value": 0.125
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 70,
+              "n11": 66,
+              "n10_a_only": 4,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 4,
+              "rate_a": 1.0,
+              "rate_b": 0.94286,
+              "diff": 0.05714,
+              "p_value": 0.125
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 70,
+              "n_nonzero": 44,
+              "mean_diff": -0.01824,
+              "median_diff": 0.0,
+              "stat": 418.0,
+              "p_value": 0.3755955050718285
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 70,
+              "n_nonzero": 53,
+              "mean_diff": -0.01081,
+              "median_diff": 0.0,
+              "stat": 707.5,
+              "p_value": 0.9435277296817028
+            }
+          }
+        }
+      },
+      "gpt62_30": {
+        "n_total": 30,
+        "n_matched_complete_in_modeA": 28,
+        "all_rooms": {
+          "ModeA_Unguarded": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 30,
+              "rate": 0.93333,
+              "pct": 93.33,
+              "wilson_ci95": [
+                0.78677,
+                0.98152
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 29,
+              "n": 30,
+              "rate": 0.96667,
+              "pct": 96.67,
+              "wilson_ci95": [
+                0.8333,
+                0.99409
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 27,
+              "n": 30,
+              "rate": 0.9,
+              "pct": 90.0,
+              "wilson_ci95": [
+                0.74379,
+                0.9654
+              ]
+            },
+            "walkable_ok_rate": 0.96667,
+            "mean_missing_objects": 0.0667,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1198,
+            "ergonomic_compliance_rate": 0.8802,
+            "functional_orientation_ok_rate": 0.755,
+            "neighbor_clearance_mean_m": 0.2034,
+            "mean_llm_calls": 8.233,
+            "mean_wall_clock_s": 86.9
+          },
+          "ModeA_PostHoc_GradMAP": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 30,
+              "rate": 0.93333,
+              "pct": 93.33,
+              "wilson_ci95": [
+                0.78677,
+                0.98152
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 27,
+              "n": 30,
+              "rate": 0.9,
+              "pct": 90.0,
+              "wilson_ci95": [
+                0.74379,
+                0.9654
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 25,
+              "n": 30,
+              "rate": 0.83333,
+              "pct": 83.33,
+              "wilson_ci95": [
+                0.66436,
+                0.92663
+              ]
+            },
+            "walkable_ok_rate": 0.96667,
+            "mean_missing_objects": 0.0667,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0667,
+            "cum_posthoc_displacement_mean_m": 0.0007,
+            "functional_pair_disruption_rate": 0.1198,
+            "ergonomic_compliance_rate": 0.8802,
+            "functional_orientation_ok_rate": 0.755,
+            "neighbor_clearance_mean_m": 0.2033,
+            "mean_llm_calls": 8.233,
+            "mean_wall_clock_s": 86.91
+          },
+          "ModeA_PostHoc_FullSE2_Orig": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 30,
+              "rate": 0.93333,
+              "pct": 93.33,
+              "wilson_ci95": [
+                0.78677,
+                0.98152
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 28,
+              "n": 30,
+              "rate": 0.93333,
+              "pct": 93.33,
+              "wilson_ci95": [
+                0.78677,
+                0.98152
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0667,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.1129,
+            "functional_pair_disruption_rate": 0.1231,
+            "ergonomic_compliance_rate": 0.8769,
+            "functional_orientation_ok_rate": 0.7313,
+            "neighbor_clearance_mean_m": 0.2155,
+            "mean_llm_calls": 8.233,
+            "mean_wall_clock_s": 87.3
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_Rigid": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.3362,
+            "functional_pair_disruption_rate": 0.1273,
+            "ergonomic_compliance_rate": 0.8727,
+            "functional_orientation_ok_rate": 0.7199,
+            "neighbor_clearance_mean_m": 0.2111,
+            "mean_llm_calls": 8.233,
+            "mean_wall_clock_s": 87.53
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_ShrinkOpt": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.2679,
+            "functional_pair_disruption_rate": 0.1273,
+            "ergonomic_compliance_rate": 0.8727,
+            "functional_orientation_ok_rate": 0.7218,
+            "neighbor_clearance_mean_m": 0.213,
+            "mean_llm_calls": 8.233,
+            "mean_wall_clock_s": 87.46
+          },
+          "ModeB_Incremental_GeoPhys": {
+            "n_rooms": 30,
+            "object_completeness_rate": {
+              "count": 30,
+              "n": 30,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.88649,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 29,
+              "n": 30,
+              "rate": 0.96667,
+              "pct": 96.67,
+              "wilson_ci95": [
+                0.8333,
+                0.99409
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 29,
+              "n": 30,
+              "rate": 0.96667,
+              "pct": 96.67,
+              "wilson_ci95": [
+                0.8333,
+                0.99409
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.1333,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1163,
+            "ergonomic_compliance_rate": 0.8837,
+            "functional_orientation_ok_rate": 0.752,
+            "neighbor_clearance_mean_m": 0.2207,
+            "mean_llm_calls": 9.1,
+            "mean_wall_clock_s": 96.5
+          }
+        },
+        "matched_complete_only": {
+          "ModeA_Unguarded": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 27,
+              "n": 28,
+              "rate": 0.96429,
+              "pct": 96.43,
+              "wilson_ci95": [
+                0.82288,
+                0.99367
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 27,
+              "n": 28,
+              "rate": 0.96429,
+              "pct": 96.43,
+              "wilson_ci95": [
+                0.82288,
+                0.99367
+              ]
+            },
+            "walkable_ok_rate": 0.96429,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1284,
+            "ergonomic_compliance_rate": 0.8716,
+            "functional_orientation_ok_rate": 0.7554,
+            "neighbor_clearance_mean_m": 0.2034,
+            "mean_llm_calls": 8.143,
+            "mean_wall_clock_s": 84.9
+          },
+          "ModeA_PostHoc_GradMAP": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 25,
+              "n": 28,
+              "rate": 0.89286,
+              "pct": 89.29,
+              "wilson_ci95": [
+                0.72804,
+                0.96288
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 25,
+              "n": 28,
+              "rate": 0.89286,
+              "pct": 89.29,
+              "wilson_ci95": [
+                0.72804,
+                0.96288
+              ]
+            },
+            "walkable_ok_rate": 0.96429,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0714,
+            "cum_posthoc_displacement_mean_m": 0.0004,
+            "functional_pair_disruption_rate": 0.1284,
+            "ergonomic_compliance_rate": 0.8716,
+            "functional_orientation_ok_rate": 0.7554,
+            "neighbor_clearance_mean_m": 0.2033,
+            "mean_llm_calls": 8.143,
+            "mean_wall_clock_s": 84.91
+          },
+          "ModeA_PostHoc_FullSE2_Orig": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.1174,
+            "functional_pair_disruption_rate": 0.1319,
+            "ergonomic_compliance_rate": 0.8681,
+            "functional_orientation_ok_rate": 0.73,
+            "neighbor_clearance_mean_m": 0.2163,
+            "mean_llm_calls": 8.143,
+            "mean_wall_clock_s": 85.31
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_Rigid": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.1906,
+            "functional_pair_disruption_rate": 0.1319,
+            "ergonomic_compliance_rate": 0.8681,
+            "functional_orientation_ok_rate": 0.7279,
+            "neighbor_clearance_mean_m": 0.2144,
+            "mean_llm_calls": 8.143,
+            "mean_wall_clock_s": 85.39
+          },
+          "ModeA_PostHoc_FullSE2_Recovery_ShrinkOpt": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.1174,
+            "functional_pair_disruption_rate": 0.1319,
+            "ergonomic_compliance_rate": 0.8681,
+            "functional_orientation_ok_rate": 0.73,
+            "neighbor_clearance_mean_m": 0.2163,
+            "mean_llm_calls": 8.143,
+            "mean_wall_clock_s": 85.31
+          },
+          "ModeB_Incremental_GeoPhys": {
+            "n_rooms": 28,
+            "object_completeness_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "geometry_only_strict_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "joint_complete_and_valid_rate": {
+              "count": 28,
+              "n": 28,
+              "rate": 1.0,
+              "pct": 100.0,
+              "wilson_ci95": [
+                0.87936,
+                1.0
+              ]
+            },
+            "walkable_ok_rate": 1.0,
+            "mean_missing_objects": 0.0,
+            "mean_oob_objects": 0.0,
+            "mean_colliding_pairs": 0.0,
+            "cum_posthoc_displacement_mean_m": 0.0,
+            "functional_pair_disruption_rate": 0.1181,
+            "ergonomic_compliance_rate": 0.8819,
+            "functional_orientation_ok_rate": 0.7639,
+            "neighbor_clearance_mean_m": 0.2234,
+            "mean_llm_calls": 8.857,
+            "mean_wall_clock_s": 83.36
+          }
+        },
+        "paired_tests": {
+          "all_ModeB_vs_PostHoc_Recovery_Rigid": {
+            "mcnemar_joint_valid": {
+              "n": 30,
+              "n11": 29,
+              "n10_a_only": 0,
+              "n01_b_only": 1,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 0.96667,
+              "rate_b": 1.0,
+              "diff": -0.03333,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 30,
+              "n11": 29,
+              "n10_a_only": 0,
+              "n01_b_only": 1,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 0.96667,
+              "rate_b": 1.0,
+              "diff": -0.03333,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 30,
+              "n_nonzero": 10,
+              "mean_diff": -0.011,
+              "median_diff": 0.0,
+              "stat": 21.0,
+              "p_value": 0.556640625
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 30,
+              "n_nonzero": 15,
+              "mean_diff": 0.03214,
+              "median_diff": 0.0,
+              "stat": 38.5,
+              "p_value": 0.25238037109375
+            }
+          },
+          "all_ModeB_vs_PostHoc_Recovery_Shrink": {
+            "mcnemar_joint_valid": {
+              "n": 30,
+              "n11": 29,
+              "n10_a_only": 0,
+              "n01_b_only": 1,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 0.96667,
+              "rate_b": 1.0,
+              "diff": -0.03333,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 30,
+              "n11": 29,
+              "n10_a_only": 0,
+              "n01_b_only": 1,
+              "n00": 0,
+              "discordant": 1,
+              "rate_a": 0.96667,
+              "rate_b": 1.0,
+              "diff": -0.03333,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 30,
+              "n_nonzero": 10,
+              "mean_diff": -0.011,
+              "median_diff": 0.0,
+              "stat": 21.0,
+              "p_value": 0.556640625
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 30,
+              "n_nonzero": 15,
+              "mean_diff": 0.03024,
+              "median_diff": 0.0,
+              "stat": 41.5,
+              "p_value": 0.33026123046875
+            }
+          },
+          "matched_complete_ModeB_vs_PostHoc_FullSE2": {
+            "mcnemar_joint_valid": {
+              "n": 28,
+              "n11": 28,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "mcnemar_geom_only_valid": {
+              "n": 28,
+              "n11": 28,
+              "n10_a_only": 0,
+              "n01_b_only": 0,
+              "n00": 0,
+              "discordant": 0,
+              "rate_a": 1.0,
+              "rate_b": 1.0,
+              "diff": 0.0,
+              "p_value": 1.0
+            },
+            "wilcoxon_disruption": {
+              "n_pairs": 28,
+              "n_nonzero": 8,
+              "mean_diff": -0.01382,
+              "median_diff": 0.0,
+              "stat": 10.0,
+              "p_value": 0.3125
+            },
+            "wilcoxon_orientation_ok": {
+              "n_pairs": 28,
+              "n_nonzero": 13,
+              "mean_diff": 0.03393,
+              "median_diff": 0.0,
+              "stat": 27.0,
+              "p_value": 0.21630859375
+            }
+          }
+        }
       }
     }
   }

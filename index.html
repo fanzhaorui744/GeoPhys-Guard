@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GeoPhys-Guard v2 — Constrained SE(2) MAP &amp; Verifier-Guided 3D Layout Synthesis</title>
+  <title>GeoPhys-Guard — Beyond Collision-Free Layouts: Selective Reasoning &amp; Constrained SE(2) Inference</title>
   <style>
     :root {
       --bg: #070b14;
@@ -286,24 +286,24 @@
 
 <header class="hero">
   <div class="container">
-    <div class="pill">3D Scene Synthesis · Verifier-Guided Inference</div>
-    <h1><span class="grad">GeoPhys-Guard v2</span></h1>
+    <div class="pill">Beyond Collision-Free Layouts · Selective Test-Time Reasoning</div>
+    <h1><span class="grad">GeoPhys-Guard</span></h1>
     <p class="subtitle">
-      Constrained SE(2) MAP Inference under Empirical LLM Priors &amp; Zero-Leakage Verifier-DPO Self-Distillation for Non-Rectangular 3D Indoor Layouts.
+      Selective Test-Time Reasoning, Constrained SE(2) Inference, and Verifier-DPO Self-Distillation for Functional 3D Indoor Layouts.
     </p>
     <div class="cta-row">
       <a class="btn primary" href="#architecture">📐 Method Overview</a>
       <span class="btn" style="opacity:0.8;cursor:default;">📄 Paper (Coming Soon)</span>
       <a class="btn" href="https://github.com/fanzhaorui744/GeoPhys-Guard" target="_blank">💻 GitHub Repository</a>
-      <a class="btn emerald" href="#sandbox">🧪 Interactive Physics Sandbox</a>
+      <a class="btn emerald" href="#sandbox">🧪 Interactive Physics &amp; Semantics Sandbox</a>
       <a class="btn" href="#bibtex">📑 BibTeX</a>
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi"><div class="val" style="color:var(--emerald)">100.00%</div><div class="lbl">Strict 0 cm Valid (670 Rooms)</div></div>
-      <div class="kpi"><div class="val" style="color:var(--blue)">&lt; 2 ms</div><div class="lbl">Exact CPU Polygon + 3D SAT Gate</div></div>
-      <div class="kpi"><div class="val" style="color:var(--purple)">13.0×</div><div class="lbl">Blender 5.2 Mesh Boolean Drop</div></div>
-      <div class="kpi"><div class="val" style="color:var(--amber)">1.32×</div><div class="lbl">Verifier-DPO End-to-End Speedup</div></div>
+      <div class="kpi"><div class="val" style="color:var(--emerald)">99.4% / 100%*</div><div class="lbl">Rigid / Shrink Valid (670 Rooms)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--blue)">&lt; 2 ms</div><div class="lbl">Exact Poly + 3D SAT + Minkowski</div></div>
+      <div class="kpi"><div class="val" style="color:var(--purple)">42.5% → 65.0%</div><div class="lbl">Orient OK via Sys2 (p=0.00028)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--amber)">1.32×</div><div class="lbl">Verifier-DPO Speedup (-33.8% Proj)</div></div>
     </div>
 
     <img class="hero-gif" src="assets/rollout_demo.gif" alt="12-Step Empty-to-Full Autoregressive Rollout Demo"/>
@@ -313,7 +313,7 @@
 <section id="sandbox">
   <div class="container">
     <h2>Interactive Non-Rectangular Room Sandbox</h2>
-    <p class="sec-desc">Switch between real 3D-FRONT concave rooms and solvers, or <strong>drag / rotate</strong> the target object to see live 2D polygon OOB + OBB SAT collision verification.</p>
+    <p class="sec-desc">Switch between real 3D-FRONT concave rooms where naive <strong>1-call DirectProj</strong> passes geometry yet ruins functional orientation, or <strong>drag / rotate</strong> the target object to inspect live polygon OOB, SAT collision, and semantic orientation alignment.</p>
     <div class="sandbox-wrap">
       <canvas id="sandboxCanvas" width="660" height="410"></canvas>
       <div class="sb-panel">
@@ -324,12 +324,13 @@
         <div>
           <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">2. Compare Placement Policy</div>
           <div class="chip-group" id="presetBtns">
-            <button class="chip active-bad" data-preset="s0">S0 Greedy (Invalid)</button>
+            <button class="chip active-bad" data-preset="s0">S0 Greedy</button>
             <button class="chip" data-preset="directproj">1-Call DirectProj</button>
-            <button class="chip" data-preset="s2v2">GeoPhys-Guard v2 (Ours)</button>
+            <button class="chip" data-preset="s2v2">GeoPhys-Guard (Ours)</button>
           </div>
         </div>
         <div id="sbStatus" class="status-box status-bad">Checking...</div>
+        <div id="sbFuncStatus" class="status-box" style="background:var(--card2);border:1px solid var(--border);color:#cbd5e1;font-size:0.78rem;line-height:1.45;">Functional Semantics: Checking...</div>
         <div class="control-row">
           <label><span>Target Orientation (Yaw)</span><span id="yawReadout">0°</span></label>
           <input id="yawSlider" type="range" min="-180" max="180" step="1" value="0" />
@@ -346,8 +347,8 @@
 
 <section id="blender">
   <div class="container">
-    <h2>Blender 5.2.3 LTS Articulated Mesh Audit (Drag Slider)</h2>
-    <p class="sec-desc">Zero-code-sharing EXACT Boolean intersection verification across 50 articulated multi-part mesh rooms: <strong>96.0%</strong> valid, <strong>0.0%</strong> furniture--furniture collisions, <strong>13.0×</strong> lower violation volume.</p>
+    <h2>Blender 5.2.3 LTS Procedural Mesh Audit (Drag Slider)</h2>
+    <p class="sec-desc">Zero-code-sharing EXACT Boolean intersection verification across 50 procedural articulated multi-part mesh rooms: <strong>96.0%</strong> valid, <strong>0.0%</strong> furniture--furniture collisions, <strong>13.0×</strong> lower violation volume.</p>
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:16px;" id="blControls">
       <button class="chip active" data-room="002">Room #002</button>
       <button class="chip" data-room="008">Room #008</button>
@@ -358,10 +359,10 @@
       <button class="chip" data-base="S1">Left: S1 (BoN-4)</button>
     </div>
     <div class="compare-box" id="compareBox">
-      <img id="imgAfter" src="assets/blender_renders/b52_002_S2v2.png" alt="GeoPhys-Guard v2"/>
+      <img id="imgAfter" src="assets/blender_renders/b52_002_S2v2.png" alt="GeoPhys-Guard (Ours)"/>
       <img id="imgBefore" class="compare-before" src="assets/blender_renders/b52_002_S0.png" alt="Baseline"/>
       <div class="tag-overlay" style="left:12px;color:#fca5a5;" id="leftTag">S0 Greedy</div>
-      <div class="tag-overlay" style="right:12px;color:#6ee7b7;">GeoPhys-Guard v2 (Ours)</div>
+      <div class="tag-overlay" style="right:12px;color:#6ee7b7;">GeoPhys-Guard (Ours)</div>
       <div class="compare-divider" id="cmpLine"></div>
       <div class="compare-knob" id="cmpKnob">↔</div>
     </div>
@@ -371,13 +372,13 @@
 <section id="results">
   <div class="container">
     <h2>Benchmark Explorer</h2>
-    <p class="sec-desc">Four core empirical pillars verified on 670 non-rectangular rooms, 150 external-solver rooms, 100 multi-step rollouts, and zero-leakage distillation.</p>
+    <p class="sec-desc">Empirical studies verified on 670 non-rectangular rooms, 150 external-solver rooms, attribution &amp; rigid-size ablations, 100 multi-step rollouts, and zero-leakage distillation.</p>
     <div class="tab-bar" id="tabBar">
-      <button class="chip active" data-tab="0">1. Cross-Scale Pareto (670 &amp; 150)</button>
-      <button class="chip" data-tab="1">2. Sys2 MAP vs. DirectProj</button>
-      <button class="chip" data-tab="2">3. 12-Step Rollout &amp; Post-Hoc MAP</button>
+      <button class="chip active" data-tab="0">1. Cross-Scale &amp; Rigid vs. Shrink</button>
+      <button class="chip" data-tab="1">2. Resampling Attribution &amp; MAP Ablation</button>
+      <button class="chip" data-tab="2">3. Unconfounded Rollouts</button>
       <button class="chip" data-tab="3">4. Verifier-DPO Self-Distillation</button>
-      <button class="chip" data-tab="4">5. 3D Voxel &amp; Blender 5.2 Audits</button>
+      <button class="chip" data-tab="4">5. 3D Voxel &amp; Procedural Blender Audits</button>
     </div>
     <div class="tab-card" id="tabContent"></div>
   </div>
@@ -386,9 +387,9 @@
 <section id="architecture">
   <div class="container">
     <h2>Closed-Loop Architecture &amp; Quickstart</h2>
-    <p class="sec-desc">Online constrained SE(2) MAP inference on semantic support submanifolds paired with offline house- and polygon-disjoint Verifier-DPO.</p>
+    <p class="sec-desc">Online Tier-0 polygon/SAT/Minkowski gate + selective System-2 SE(2) MAP inference paired with offline house- and polygon-disjoint Verifier-DPO.</p>
     <div class="tab-card" style="margin-bottom:18px;">
-      <img src="assets/figures/fig1_framework_overview.png" alt="GeoPhys-Guard v2 Pipeline"/>
+      <img src="assets/figures/fig1_framework_overview.png" alt="GeoPhys-Guard Pipeline"/>
     </div>
     <div class="two-col" id="bibtex">
       <div class="code-box">
@@ -405,7 +406,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
         <button class="copy-btn" onclick="copyPre('bibCode', this)">Copy</button>
         <div style="font-size:0.8rem;color:var(--purple);font-weight:700;margin-bottom:8px;">BibTeX Citation</div>
         <pre id="bibCode">@article{geophysguard2026,
-  title={GeoPhys-Guard v2: Constrained SE(2) MAP Inference under Empirical LLM Priors and Verifier-Guided Self-Distillation for Non-Rectangular 3D Indoor Layout Synthesis},
+  title={Beyond Collision-Free Layouts: Selective Test-Time Reasoning and Constrained SE(2) Inference for Functional 3D Indoor Scene Generation},
   author={GeoPhys-Guard Authors},
   year={2026}
 }</pre>
@@ -416,7 +417,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
 
 <footer>
   <div class="container">
-    GeoPhys-Guard v2 · Released under MIT License · <a href="https://github.com/fanzhaorui744/GeoPhys-Guard">GitHub</a>
+    GeoPhys-Guard · Released under MIT License · <a href="https://github.com/fanzhaorui744/GeoPhys-Guard">GitHub</a>
   </div>
 </footer>
 
@@ -431,6 +432,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   const roomBtns = document.getElementById("roomBtns");
   const presetBtns = document.getElementById("presetBtns");
   const sbStatus = document.getElementById("sbStatus");
+  const sbFuncStatus = document.getElementById("sbFuncStatus");
   const yawSlider = document.getElementById("yawSlider");
   const yawReadout = document.getElementById("yawReadout");
   const roomMeta = document.getElementById("roomMeta");
@@ -439,6 +441,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   let activePreset = "s0";
   let targetPose = { x: 0, z: 0, yaw: 0 };
   let dragging = false;
+  let userModified = false;
 
   function boxCorners(cx, cz, w, d, yaw) {
     const ux = Math.cos(yaw), uz = -Math.sin(yaw);
@@ -505,6 +508,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   function loadRoom(idx, presetKey) {
     roomIdx = idx;
     activePreset = presetKey;
+    userModified = false;
     const r = rooms[roomIdx];
     const p = r.presets[presetKey];
     targetPose = { x: p.x, z: p.z, yaw: p.yaw };
@@ -598,6 +602,24 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
       sbStatus.className = "status-box status-bad";
       sbStatus.textContent = `REJECTED · ${oob ? "Polygon OOB " : ""}${colCount ? `· ${colCount} SAT Collision(s)` : ""}`;
     }
+
+    const fn = r.presets[activePreset].functional;
+    if (userModified) {
+      sbFuncStatus.style.borderColor = "var(--border)";
+      sbFuncStatus.innerHTML = `<strong>Functional Semantics (Custom Pose):</strong> Preset baseline metrics paused during manual drag/rotate. Click <em>Reset Selected Preset</em> to inspect benchmark functional alignment.`;
+    } else if (fn) {
+      const orStr = fn.orientation_applicable
+        ? `${fn.orientation_ok ? "PASS" : "FAIL"} (${fn.orientation_err_deg}° err)`
+        : "N/A (Symm.)";
+      const wbStr = fn.wall_back_ok !== null && fn.wall_back_ok !== undefined ? ` · Wall-Back: ${fn.wall_back_ok ? "OK" : "FAIL"}` : "";
+      const pfStr = fn.partner_facing_ok !== null && fn.partner_facing_ok !== undefined ? ` · Facing: ${fn.partner_facing_ok ? "OK" : "FAIL"}` : "";
+      const ergStr = fn.ergonomic_ok ? "PASS" : "FAIL";
+      const clrStr = fn.min_clearance_m !== null && fn.min_clearance_m !== undefined ? `${fn.min_clearance_m}m` : "--";
+      const allGood = fn.ergonomic_ok && (!fn.orientation_applicable || fn.orientation_ok);
+      sbFuncStatus.style.borderColor = allGood ? "var(--emerald)" : "var(--amber)";
+      sbFuncStatus.style.color = allGood ? "#a7f3d0" : "#fde68a";
+      sbFuncStatus.innerHTML = `<strong>Functional Semantics:</strong> Orient: <b>${orStr}</b>${wbStr}${pfStr}<br/>Ergonomic Pair: <b>${ergStr}</b> · Min Clearance: <b>${clrStr}</b>`;
+    }
   }
 
   rooms.forEach((r, idx) => {
@@ -613,11 +635,13 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   });
 
   yawSlider.oninput = () => {
+    userModified = true;
     targetPose.yaw = parseFloat(yawSlider.value) * Math.PI / 180;
     yawReadout.textContent = yawSlider.value + "°";
     draw();
   };
   document.getElementById("rot90Btn").onclick = () => {
+    userModified = true;
     let d = Math.round(targetPose.yaw * 180 / Math.PI) + 90;
     if (d > 180) d -= 360;
     yawSlider.value = d;
@@ -636,6 +660,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   }
   canvas.addEventListener("pointerdown", e => {
     dragging = true;
+    userModified = true;
     canvas.setPointerCapture(e.pointerId);
     const [wx, wz] = canvasToWorld(e);
     targetPose.x = wx; targetPose.z = wz;
@@ -698,41 +723,41 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     {
       img: "assets/figures/fig2_cross_scale_pareto.png",
       stats: [
-        ["100.00% (670/670)", "ReSpace-1.5B census valid vs. 56.27% S0 & 63.73% DiffGradOpt"],
-        ["100.00% on GPT-6.2-sol", "1.27 calls vs. LayoutVLM 61.33% & Holodeck-DFS 88.00%"],
-        ["100.00% 2 cm Voxel", "Zero violation volume across 150 aligned single-step rooms"]
+        ["99.40% Rigid / 100% Shrink*", "666/670 rigid fixed-size SE(2) (670/670 w/ <=20% XY shrink) vs. 56.27% S0"],
+        ["100.00% on GPT-6.2-sol", "1.27 calls vs. LayoutVLM 61.33% & Holodeck-DFS 88.00% (150-room hard)"],
+        ["98.81% -> 99.40% Rigid", "Higher rigid success than DirectProj (662 vs 666) with fewer shrunk rooms"]
       ]
     },
     {
       img: "assets/figures/fig3_sys2_vs_directproj_semantics.png",
       stats: [
-        ["65.00% vs. 43.21%", "Functional orientation accuracy on 145 hard rescues (p=0.00028)"],
-        ["86.21% vs. 77.93%", "Ergonomic pair compliance vs. 1-call DirectProj (p=0.0357)"],
-        ["68.0% VLM Win Rate", "51 vs. 24 consistent wins across 180 AB+BA blind judge calls (p=0.00244)"]
+        ["65.00% vs. 42.50% (N=145)", "Functional orientation OK jump on Sys2-rescued cohort (p=0.00028)"],
+        ["5-Way MAP Ablation (N=148)", "All rigid MAP variants hit 97.30% valid; FullCov yields lowest orient err 48.47°"],
+        ["68.0% Blind VLM Win Rate", "51 vs. 24 consistent wins across 180 AB+BA automated judge calls (p=0.00244)"]
       ]
     },
     {
       img: "assets/figures/fig4_rollout_survival_and_posthoc.png",
       stats: [
-        ["100.00% vs. 0.00%", "100-room ReSpace 12-step rollout (ModeB vs. unguarded ModeA)"],
-        ["70.00% PostHoc SE(2)", "Post-hoc repair fails 30% & shifts furniture 3.34m (25.71% disrupt)"],
-        ["15.48% Pair Disrupt", "Significant semantic preservation vs. post-hoc SE(2) (p=8.02e-6)"]
+        ["Completeness vs. Geometry", "ModeA omits 30% of objects; PostHoc SE(2) hits 100% on complete N=70 subset"],
+        ["100% vs. 94% Inc. DirectProj", "ModeB beats rigid Inc. DirectProj (94%, p=0.031) & cuts projections 42.1% (4.73→2.74)"],
+        ["15.48% vs. 27.40% Disrupt", "Per-step guarding cuts functional pair disruption vs. PostHoc+Rec (p=2.69e-7)"]
       ]
     },
     {
       img: "assets/figures/fig5_lora_distillation_closedloop.png",
       stats: [
         ["Zero Data Leakage", "Purged 1,105 house UUID & 612 polygon hash overlaps across splits"],
-        ["-18.22% Sys2 Calls", "Verifier-DPO cuts total guarded calls 1.97 -> 1.80 (p=2.23e-4)"],
-        ["-33.78% Fallback / 1.32×", "Projection rate drops 22.09% -> 14.63% (p=2.53e-6) at 100% valid"]
+        ["Cost-Reduction Distillation", "Standalone 1-call S0 +3.88pp (p=0.106 n.s.), while calls drop 1.97->1.80"],
+        ["-33.78% Fallback / 1.32×", "Closed-loop projection rate drops 22.09% -> 14.63% (p=2.53e-6) at 100% valid"]
       ]
     },
     {
       img: "assets/figures/fig6_blender52_and_voxel_audit.png",
       stats: [
         ["100.00% 2cm Voxel", "Single-step violation drops 63.1 L (S0) -> 0.0 L (Ours); 683× rollout drop"],
-        ["96.0% Blender 5.2 / 13.0×", "Boolean mesh overlap drops 430.9 L -> 33.1 L with 0% furniture hits"],
-        ["Blind Judge & Audit", "Paired real Blender 5.2.3 LTS multi-part mesh plate confirms physical clearances"]
+        ["96.0% Procedural Blender", "Multi-part proxy mesh Boolean overlap drops 430.9 L -> 33.1 L (0% furn hits)"],
+        ["600-Call Zoom VLM Audit", "98.21% / 96.30% decisive win rates over S0 / S1 with position-bias check"]
       ]
     }
   ];

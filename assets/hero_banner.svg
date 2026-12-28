@@ -57,30 +57,30 @@
   <rect x="44" y="34" width="236" height="28" rx="14" fill="#0F2942" stroke="#38BDF8" stroke-width="1"/>
   <text x="162" y="52" text-anchor="middle" class="mono" font-size="12" fill="#7DD3FC">3D SCENE PHYSICAL SAFETY</text>
 
-  <text x="44" y="114" class="title" font-size="52" fill="#F8FAFC">GeoPhys-Guard <tspan fill="url(#accentGrad)">v2</tspan></text>
-  <text x="46" y="150" class="sub" font-size="18.5" fill="#CBD5E1">Constrained SE(2) MAP Inference under Empirical LLM Priors</text>
-  <text x="46" y="176" class="sub" font-size="18.5" fill="#94A3B8">&amp; Zero-Leakage Verifier-DPO Self-Distillation</text>
+  <text x="44" y="114" class="title" font-size="52" fill="#F8FAFC">GeoPhys-<tspan fill="url(#accentGrad)">Guard</tspan></text>
+  <text x="46" y="150" class="sub" font-size="18.5" fill="#CBD5E1">Selective Test-Time Reasoning &amp; Constrained SE(2) Inference</text>
+  <text x="46" y="176" class="sub" font-size="18.5" fill="#94A3B8">for Geometrically Valid &amp; Functionally Aligned 3D Scenes</text>
 
   <!-- 4 KPI Cards -->
   <g transform="translate(44, 208)">
     <rect x="0" y="0" width="178" height="76" rx="10" fill="#111C33" stroke="#1E3A5F" stroke-width="1.2"/>
-    <text x="14" y="31" class="mono" font-size="23" fill="#34D399">100.00%</text>
-    <text x="14" y="52" class="sub" font-size="12" fill="#CBD5E1">Strict 0cm Valid (670 Rooms)</text>
-    <text x="14" y="67" class="mono" font-size="10.5" fill="#64748B">56.27% S0 -> 100.00% Ours</text>
+    <text x="14" y="31" class="mono" font-size="22" fill="#34D399">99.4% / 100%</text>
+    <text x="14" y="52" class="sub" font-size="12" fill="#CBD5E1">Rigid / Shrink Valid (670)</text>
+    <text x="14" y="67" class="mono" font-size="10.2" fill="#64748B">56.27% S0 -> 99.4% (100% Opt)</text>
 
     <rect x="192" y="0" width="178" height="76" rx="10" fill="#111C33" stroke="#1E3A5F" stroke-width="1.2"/>
     <text x="206" y="31" class="mono" font-size="23" fill="#38BDF8">&lt; 2 ms</text>
     <text x="206" y="52" class="sub" font-size="12" fill="#CBD5E1">Exact Tier-0 CPU Gate</text>
-    <text x="206" y="67" class="mono" font-size="10.5" fill="#64748B">15-Axis SAT + Polygon + BFS</text>
+    <text x="206" y="67" class="mono" font-size="10.0" fill="#64748B">15-Axis SAT + Poly + Minkowski</text>
 
     <rect x="384" y="0" width="178" height="76" rx="10" fill="#111C33" stroke="#1E3A5F" stroke-width="1.2"/>
     <text x="398" y="31" class="mono" font-size="23" fill="#A78BFA">13.0x</text>
-    <text x="398" y="52" class="sub" font-size="12" fill="#CBD5E1">Blender 5.2 Boolean Drop</text>
-    <text x="398" y="67" class="mono" font-size="10.5" fill="#64748B">430.9 L -> 33.1 L (0% Furn)</text>
+    <text x="398" y="52" class="sub" font-size="12" fill="#CBD5E1">Blender 5.2 Mesh Bool Drop</text>
+    <text x="398" y="67" class="mono" font-size="10.2" fill="#64748B">430.9 L -> 33.1 L (Procedural)</text>
 
     <rect x="576" y="0" width="178" height="76" rx="10" fill="#111C33" stroke="#1E3A5F" stroke-width="1.2"/>
     <text x="590" y="31" class="mono" font-size="23" fill="#FBBF24">1.32x</text>
     <text x="590" y="52" class="sub" font-size="12" fill="#CBD5E1">Verifier-DPO Speedup</text>
-    <text x="590" y="67" class="mono" font-size="10.5" fill="#64748B">-33.8% Fallback (p=2.5e-6)</text>
+    <text x="590" y="67" class="mono" font-size="10.2" fill="#64748B">-33.8% Fallback (p=2.5e-6)</text>
   </g>
 </svg>

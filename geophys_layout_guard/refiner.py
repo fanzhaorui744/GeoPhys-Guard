@@ -380,13 +380,17 @@ def project_incremental_object(
     scene_ctx: CanonicalScene,
     cfg: PluginConfig,
     sigma_xyz: Optional[np.ndarray] = None,
+    mu_xyz: Optional[np.ndarray] = None,
+    cov_xyz: Optional[np.ndarray] = None,
 ) -> Tuple[CanonicalObject, GateReport, float]:
     """
-    Deterministic minimal-displacement SE(2) projection fallback in canonical Z-up coordinates.
+    Deterministic constrained SE(2) MAP projection fallback in canonical Z-up coordinates.
     - Semantic-safe Z clamping (preserves ceiling/wall elevation unless outside ceiling/floor envelope)
-    - Uncertainty-weighted XY displacement when empirical multi-draw `sigma_xyz` is available
-    - Free-space interior pocket seeding + discrete {0, 90, 180, 270, wall-tangent} yaw search
-    - Post-quantization strict 0cm + walkability verification with optional tiny XY scale shrink
+    - Empirical prior (mu_hat, Sigma_hat) Mahalanobis displacement under full-covariance shrinkage,
+      diagonal variance, or equal Euclidean distance (`cfg.map_metric_mode`)
+    - Free-space interior pocket seeding + discrete {0, +/-90, 180, wall-tangent} yaw search + Powell
+    - Post-quantization strict 0cm + walkability verification; rigid fixed-size by default unless
+      `cfg.allow_scale_shrink` is explicitly enabled
     """
     t0 = time.perf_counter()
     orig_center = candidate.center.copy()
@@ -402,15 +406,40 @@ def project_incremental_object(
         if z_center + 0.5 * h_z > scene_ctx.room.z_max + 0.05:
             z_center = max(scene_ctx.room.z_min + 0.5 * h_z, scene_ctx.room.z_max - 0.5 * h_z)
 
-    wx, wy = 1.0, 1.0
-    if cfg.use_uncertainty and sigma_xyz is not None:
-        sx = max(float(sigma_xyz[0]), 0.02)
-        sy = max(float(sigma_xyz[1]), 0.02)
-        inv_vx = 1.0 / sx
-        inv_vy = 1.0 / sy
-        gmean = math.sqrt(inv_vx * inv_vy)
-        wx = float(np.clip(inv_vx / max(gmean, 1e-6), 0.25, 4.0))
-        wy = float(np.clip(inv_vy / max(gmean, 1e-6), 0.25, 4.0))
+    metric_mode = getattr(cfg, "map_metric_mode", "full_cov")
+    if (not cfg.use_uncertainty) or metric_mode == "equal":
+        ref_xy = np.array([float(orig_center[0]), float(orig_center[1])], dtype=np.float64)
+        P_norm = np.eye(2, dtype=np.float64)
+    else:
+        ref_xy = (
+            np.array([float(mu_xyz[0]), float(mu_xyz[1])], dtype=np.float64)
+            if mu_xyz is not None
+            else np.array([float(orig_center[0]), float(orig_center[1])], dtype=np.float64)
+        )
+        eps_m2 = max(float(getattr(cfg, "cov_reg_eps_m2", 0.0004)), 1e-6)
+        if cov_xyz is not None and metric_mode == "full_cov":
+            C2 = np.array(cov_xyz[:2, :2], dtype=np.float64)
+            C2 = 0.5 * (C2 + C2.T)
+            eigvals, eigvecs = np.linalg.eigh(C2)
+            eigvals = np.maximum(eigvals, eps_m2)
+            C2_spd = (eigvecs * eigvals[None, :]) @ eigvecs.T
+            det_c = max(float(np.linalg.det(C2_spd)), eps_m2 * eps_m2)
+            P_norm = np.linalg.inv(C2_spd) * math.sqrt(det_c)
+        else:
+            if cov_xyz is not None:
+                vx = max(float(cov_xyz[0, 0]), eps_m2)
+                vy = max(float(cov_xyz[1, 1]), eps_m2)
+            elif sigma_xyz is not None:
+                vx = max(float(sigma_xyz[0]) ** 2 + eps_m2, eps_m2)
+                vy = max(float(sigma_xyz[1]) ** 2 + eps_m2, eps_m2)
+            else:
+                vx, vy = 1.0, 1.0
+            inv_vx = 1.0 / vx
+            inv_vy = 1.0 / vy
+            gmean = math.sqrt(inv_vx * inv_vy)
+            wx = float(np.clip(inv_vx / max(gmean, 1e-6), 0.15, 6.0))
+            wy = float(np.clip(inv_vy / max(gmean, 1e-6), 0.15, 6.0))
+            P_norm = np.diag([wx, wy])
 
     margin_poly = max(cfg.polygon_margin_m, cfg.projection_safety_margin_m)
     if scene_ctx.room is not None:
@@ -444,6 +473,7 @@ def project_incremental_object(
         )
         cand.center = np.array([round(float(x), 4), round(float(y), 4), float(z_center)], dtype=np.float64)
         cand.rot_mat = rot_cand.copy()
+        cand.metadata["scale_xy_applied"] = float(scale_xy)
         if np.max(np.abs(rot_cand - orig_rot)) > 1e-6:
             cand.metadata.pop("native_rot_xyzw", None)
             cand.metadata.pop("native_rot", None)
@@ -464,10 +494,10 @@ def project_incremental_object(
                 vr_pad = verify_incremental(pad_cand, scene_ctx, cfg)
             else:
                 vr_pad = vr
+        vr.scale_xy_applied = float(scale_xy)
 
-        dx = x - float(orig_center[0])
-        dy = y - float(orig_center[1])
-        disp = math.sqrt(wx * dx * dx + wy * dy * dy)
+        d_xy = np.array([x - float(ref_xy[0]), y - float(ref_xy[1])], dtype=np.float64)
+        disp = math.sqrt(max(0.0, float(d_xy @ P_norm @ d_xy)))
         shrink_pen = 5.0 * (1.0 - scale_xy)
         walk_pen = 2.5 if vr.walkway_severed else 0.0
         pad_pen = 5.0 * vr_pad.oob_penetration_m + 5.0 * vr_pad.max_sat_penetration_m + (0.05 if not _is_vr_ok(vr_pad) else 0.0)
@@ -484,12 +514,16 @@ def project_incremental_object(
         return cost, vr, cand
 
     ox, oy = float(orig_center[0]), float(orig_center[1])
-    seeds: List[Tuple[float, float]] = [(ox, oy)]
+    seeds: List[Tuple[float, float]] = [(float(ref_xy[0]), float(ref_xy[1])), (ox, oy)]
     if safe_poly is not None and room_poly is not None:
+        p_ref = Point(float(ref_xy[0]), float(ref_xy[1]))
+        if not safe_poly.contains(p_ref):
+            _, p_in = nearest_points(p_ref, safe_poly)
+            seeds.append((float(p_in.x), float(p_in.y)))
         p_orig = Point(ox, oy)
         if not safe_poly.contains(p_orig):
-            _, p_in = nearest_points(p_orig, safe_poly)
-            seeds.append((float(p_in.x), float(p_in.y)))
+            _, p_in_o = nearest_points(p_orig, safe_poly)
+            seeds.append((float(p_in_o.x), float(p_in_o.y)))
         rep = safe_poly.representative_point()
         seeds.append((float(rep.x), float(rep.y)))
 
@@ -507,7 +541,7 @@ def project_incremental_object(
         except Exception:
             free_poly = safe_poly
 
-        cx0, cy0 = seeds[1] if len(seeds) > 1 and not safe_poly.contains(p_orig) else (ox, oy)
+        cx0, cy0 = seeds[2] if len(seeds) > 2 and not safe_poly.contains(p_ref) else (float(ref_xy[0]), float(ref_xy[1]))
         for r in (0.10, 0.25, 0.45, 0.70, 1.00, 1.40, 1.90):
             for k in range(8):
                 ang = 2.0 * math.pi * k / 8.0
@@ -524,7 +558,7 @@ def project_incremental_object(
         for r in (0.10, 0.25, 0.45, 0.70, 1.00, 1.40, 1.90):
             for k in range(8):
                 ang = 2.0 * math.pi * k / 8.0
-                seeds.append((ox + r * math.cos(ang), oy + r * math.sin(ang)))
+                seeds.append((float(ref_xy[0]) + r * math.cos(ang), float(ref_xy[1]) + r * math.sin(ang)))
 
     # Deduplicate close seeds (2cm grid) for speed
     dedup_seeds: List[Tuple[float, float]] = []
@@ -540,9 +574,16 @@ def project_incremental_object(
     best_cost = float("inf")
     best_vr: Optional[GateReport] = None
     best_cand: Optional[CanonicalObject] = None
-    best_xy = (ox, oy)
+    best_xy = (float(ref_xy[0]), float(ref_xy[1]))
     best_rot = orig_rot
     best_rot_pen = 0.0
+
+    local_opt = getattr(cfg, "incremental_local_optimizer", "Powell")
+    opt_options = (
+        {"maxiter": 65, "xtol": 0.008, "ftol": 1e-4}
+        if local_opt == "Powell"
+        else {"maxiter": 65, "xatol": 0.008, "fatol": 1e-4}
+    )
 
     def _search_rot(rot_cand: np.ndarray, rot_pen: float, scale_xy: float, seed_list: List[Tuple[float, float]]) -> Tuple[float, GateReport, CanonicalObject, Tuple[float, float]]:
         lc_best = float("inf")
@@ -555,15 +596,15 @@ def project_incremental_object(
                 lc_best, lvr, lcand, lxy = c, vr, cand, (sx, sy)
         assert lvr is not None and lcand is not None
         if (not _is_vr_ok(lvr)) or (lvr.max_sat_penetration_m > 0.0) or (lvr.oob_penetration_m > 0.0):
-            def nm_obj(vec: np.ndarray) -> float:
+            def local_obj(vec: np.ndarray) -> float:
                 c, _, _ = eval_candidate(float(vec[0]), float(vec[1]), rot_cand, rot_pen, scale_xy, exact_roundtrip=False)
                 return c
 
             res = minimize(
-                nm_obj,
+                local_obj,
                 x0=np.array(lxy, dtype=np.float64),
-                method="Nelder-Mead",
-                options={"maxiter": 65, "xatol": 0.008, "fatol": 1e-4},
+                method=local_opt,
+                options=opt_options,
             )
             c2, vr2, cand2 = eval_candidate(float(res.x[0]), float(res.x[1]), rot_cand, rot_pen, scale_xy, exact_roundtrip=True)
             if c2 < lc_best:
@@ -589,8 +630,8 @@ def project_incremental_object(
             if _is_vr_ok(best_vr) and best_cost < 0.12:
                 break
 
-    # Phase 3: Tiny XY scale shrink (0.90, 0.85, 0.80) across top rotations only if unscaled still fails
-    if best_vr is not None and not _is_vr_ok(best_vr):
+    # Phase 3: Optional engineering XY scale shrink (0.90, 0.85, 0.80) ONLY when explicitly enabled
+    if getattr(cfg, "allow_scale_shrink", False) and best_vr is not None and not _is_vr_ok(best_vr):
         top_rots = rot_cands[:4]
         for sc in (0.90, 0.85, 0.80):
             for r_cand, r_pen in top_rots:

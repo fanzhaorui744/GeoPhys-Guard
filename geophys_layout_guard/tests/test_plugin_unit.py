@@ -282,6 +282,107 @@ class TestGeoPhysPlugin(unittest.TestCase):
         self.assertTrue(res_fb.gate_report.passed_strict)
         self.assertIsNotNone(res_fb.output_native)
 
+    def test_7_full_cov_mahalanobis_map_powell_and_fixed_size(self) -> None:
+        """Verify rigid fixed-size SE(2) default, optional shrink fallback, full-covariance MAP, and Powell."""
+        # 1. Fixed-size rigid SE(2) vs allow_scale_shrink=True on an intentionally oversized box
+        tight_room = room_polygon_from_zup_xy([(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)], 0.0, 2.8)
+        adapter = ReSpaceAdapter()
+        ctx_tight = CanonicalScene(objects=[], room=tight_room, metadata={"target_desc": "Oversized table"})
+        oversized_json = json.dumps({
+            "desc": "Oversized table",
+            "size": [1.10, 0.75, 1.10],
+            "pos": [0.5, 0.0, -0.5],
+            "rot": [0.0, 0.0, 0.0, 1.0],
+        })
+
+        cfg_rigid = PluginConfig(
+            mode="incremental",
+            strict_0cm_gate=True,
+            enable_escalation=False,
+            allow_scale_shrink=False,
+            incremental_local_optimizer="Powell",
+        )
+        res_rigid = GeoPhysPlugin(adapter, cfg_rigid).infer(
+            lambda *_a, **_kw: (oversized_json, 0.01), prompt=("Oversized table", {}), context=ctx_tight
+        )
+        self.assertFalse(res_rigid.gate_report.passed_strict)
+        self.assertAlmostEqual(res_rigid.gate_report.scale_xy_applied, 1.0, places=4)
+        self.assertAlmostEqual(float(res_rigid.output_native["size"][0]), 1.10, places=4)
+        self.assertAlmostEqual(float(res_rigid.output_native["size"][2]), 1.10, places=4)
+
+        cfg_shrink = PluginConfig(
+            mode="incremental",
+            strict_0cm_gate=True,
+            enable_escalation=False,
+            allow_scale_shrink=True,
+            incremental_local_optimizer="Powell",
+        )
+        res_shrink = GeoPhysPlugin(adapter, cfg_shrink).infer(
+            lambda *_a, **_kw: (oversized_json, 0.01), prompt=("Oversized table", {}), context=ctx_tight
+        )
+        self.assertTrue(res_shrink.gate_report.passed_strict)
+        self.assertLess(res_shrink.gate_report.scale_xy_applied, 1.0)
+        self.assertLess(float(res_shrink.output_native["size"][0]), 1.10)
+
+        # 2. Correlated full-covariance Mahalanobis MAP vs equal-weight & diagonal
+        open_room = room_polygon_from_zup_xy([(0.0, 0.0), (5.0, 0.0), (5.0, 5.0), (0.0, 5.0)], 0.0, 2.8)
+        blocker = CanonicalObject(
+            "blk", "Sofa", "floor_soft",
+            center=np.array([2.5, 2.5, 0.4]), size=np.array([0.8, 0.8, 0.8]), rot_mat=np.eye(3), locked=True
+        )
+        dict_ad = DictSceneAdapter(axis_up="z", pos_key="center", size_key="size", rot_key="rot", cat_key="category")
+        ctx_cov = CanonicalScene(objects=[blocker], room=open_room)
+
+        # Correlated draws along diagonal x == y with mean near (2.5, 2.5) colliding with blocker
+        draws_cov = [
+            json.dumps({"category": "Chair", "center": [2.50, 2.50, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [3.30, 3.30, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [1.70, 1.70, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [2.90, 2.90, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+        ]
+        # Force all 4 draws invalid by keeping a second overlapping check? Wait: draws[1] is valid!
+        # Let's make all 4 draws collide with a wide diagonal obstacle along x-y=0 or use 4 OOB draws along x=y.
+        draws_oob_cov = [
+            json.dumps({"category": "Chair", "center": [5.25, 5.25, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [4.95, 4.95, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [5.55, 5.55, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+            json.dumps({"category": "Chair", "center": [5.15, 5.15, 0.4], "size": [0.5, 0.5, 0.8], "rot": [0, 0, 0]}),
+        ]
+        # All 4 points are OOB (corner (5,5) needs center <= (4.75, 4.75)); equal variance in x and y, strong +xy covariance!
+        # Also place an obstacle at (4.6, 4.6) so moving along x=y to (4.0, 4.0) vs off-diagonal (4.7, 4.1) differs!
+        corner_blk = CanonicalObject(
+            "cblk", "Table", "floor_soft",
+            center=np.array([4.65, 4.65, 0.4]), size=np.array([0.45, 0.45, 0.8]), rot_mat=np.eye(3), locked=True
+        )
+        ctx_cov2 = CanonicalScene(objects=[corner_blk], room=open_room)
+
+        def run_mode(mode_name: str):
+            idx = {"i": 0}
+            def gen(_p, **_kw):
+                out = draws_oob_cov[idx["i"]]
+                idx["i"] += 1
+                return out, 0.01
+            cfg = PluginConfig(
+                mode="incremental",
+                strict_0cm_gate=True,
+                max_sys2_samples=3,
+                map_metric_mode=mode_name,
+                cov_shrinkage_alpha=0.10,
+                allow_scale_shrink=False,
+                incremental_local_optimizer="Powell",
+            )
+            return GeoPhysPlugin(dict_ad, cfg).infer(gen, prompt="chair", context=ctx_cov2)
+
+        r_eq = run_mode("equal")
+        r_dg = run_mode("diag")
+        r_fc = run_mode("full_cov")
+        for r in (r_eq, r_dg, r_fc):
+            self.assertTrue(r.gate_report.passed_strict)
+        # Full covariance strongly prefers staying on the x == y manifold (|x - y| smaller than diagonal/equal)
+        c_fc = r_fc.canonical_scene.objects[0].center
+        c_dg = r_dg.canonical_scene.objects[0].center
+        self.assertLessEqual(abs(float(c_fc[0] - c_fc[1])), abs(float(c_dg[0] - c_dg[1])) + 0.05)
+
 
 if __name__ == "__main__":
     unittest.main()

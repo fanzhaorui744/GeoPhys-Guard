@@ -163,9 +163,20 @@ class GeoPhysPlugin:
         if not best_ok and best_canon is not None and cfg.enable_projection_fallback:
             projected = True
             sigma_xyz: Optional[np.ndarray] = None
+            mu_xyz: Optional[np.ndarray] = None
+            cov_xyz: Optional[np.ndarray] = None
             if cfg.use_uncertainty and len(valid_canons) >= 2:
                 centers = np.array([c.center for c in valid_canons], dtype=np.float64)
-                sigma_xyz = np.std(centers, axis=0)
+                mu_xyz = np.mean(centers, axis=0)
+                s_emp = np.cov(centers, rowvar=False, ddof=1)
+                alpha = float(np.clip(cfg.cov_shrinkage_alpha, 0.0, 1.0))
+                eps_m2 = max(float(cfg.cov_reg_eps_m2), 1e-6)
+                cov_xyz = (
+                    (1.0 - alpha) * s_emp
+                    + alpha * np.diag(np.diag(s_emp))
+                    + eps_m2 * np.eye(3, dtype=np.float64)
+                )
+                sigma_xyz = np.sqrt(np.maximum(np.diag(cov_xyz), eps_m2))
                 used_uncertainty = True
 
             proj_canon, proj_vr, proj_ms = project_incremental_object(
@@ -173,6 +184,8 @@ class GeoPhysPlugin:
                 context,
                 cfg,
                 sigma_xyz=sigma_xyz,
+                mu_xyz=mu_xyz,
+                cov_xyz=cov_xyz,
             )
             best_canon = proj_canon
             best_vr = proj_vr
