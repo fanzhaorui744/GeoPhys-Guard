@@ -137,7 +137,8 @@
     }
     #sandboxCanvas {
       width: 100%;
-      height: 410px;
+      aspect-ratio: 660 / 430;
+      height: auto;
       background: #080d1a;
       border-radius: 12px;
       border: 1px solid #1e3a5f;
@@ -168,6 +169,7 @@
       font-weight: 700;
     }
     .status-ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald); color: #6ee7b7; }
+    .status-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid var(--amber); color: #fde68a; }
     .status-bad { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--red); color: #fca5a5; }
     .control-row {
       background: var(--card2);
@@ -315,7 +317,7 @@
     <h2>Interactive Non-Rectangular Room Sandbox</h2>
     <p class="sec-desc">Switch between real 3D-FRONT concave rooms where naive <strong>1-call DirectProj</strong> passes geometry yet ruins functional orientation, or <strong>drag / rotate</strong> the target object to inspect live polygon OOB, SAT collision, and semantic orientation alignment.</p>
     <div class="sandbox-wrap">
-      <canvas id="sandboxCanvas" width="660" height="410"></canvas>
+      <canvas id="sandboxCanvas" width="1320" height="860"></canvas>
       <div class="sb-panel">
         <div>
           <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">1. Select Concave 3D-FRONT Room</div>
@@ -334,9 +336,12 @@
         <div class="control-row">
           <label><span>Target Orientation (Yaw)</span><span id="yawReadout">0°</span></label>
           <input id="yawSlider" type="range" min="-180" max="180" step="1" value="0" />
-          <div style="display:flex;gap:8px;margin-top:8px;">
+          <div style="display:flex;gap:8px;margin-top:8px;align-items:center;flex-wrap:wrap;">
             <button class="chip" id="rot90Btn">+90° Snap</button>
             <button class="chip" id="resetBtn">Reset Selected Preset</button>
+            <label style="margin:0;margin-left:auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:0.8rem;color:var(--muted);">
+              <input type="checkbox" id="showGtToggle" checked /> Show GT Ref
+            </label>
           </div>
         </div>
         <div id="roomMeta" style="font-size:0.82rem;color:var(--muted);"></div>
@@ -429,6 +434,7 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   if (!rooms.length) return;
   const canvas = document.getElementById("sandboxCanvas");
   const ctx = canvas.getContext("2d");
+  const CW = 660, CH = 430;
   const roomBtns = document.getElementById("roomBtns");
   const presetBtns = document.getElementById("presetBtns");
   const sbStatus = document.getElementById("sbStatus");
@@ -436,10 +442,12 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
   const yawSlider = document.getElementById("yawSlider");
   const yawReadout = document.getElementById("yawReadout");
   const roomMeta = document.getElementById("roomMeta");
+  const showGtToggle = document.getElementById("showGtToggle");
 
   let roomIdx = 0;
   let activePreset = "s0";
-  let targetPose = { x: 0, z: 0, yaw: 0 };
+  let targetPose = { x: 0, z: 0, y: 0, yaw: 0 };
+  let curSize = { w: 1, h: 1, d: 1 };
   let dragging = false;
   let userModified = false;
 
@@ -498,10 +506,12 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     const poly = rooms[roomIdx].polygon;
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     for (const p of poly) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minZ = Math.min(minZ, p[1]); maxZ = Math.max(maxZ, p[1]); }
-    const pad = 42;
-    const scale = Math.min((canvas.width - 2*pad) / Math.max(maxX - minX, 1), (canvas.height - 2*pad) / Math.max(maxZ - minZ, 1));
-    const ox = canvas.width * 0.5 - 0.5 * (minX + maxX) * scale;
-    const oz = canvas.height * 0.5 - 0.5 * (minZ + maxZ) * scale;
+    const pad = 40;
+    const legendH = 26;
+    const usableH = CH - legendH;
+    const scale = Math.min((CW - 2*pad) / Math.max(maxX - minX, 1), (usableH - 2*pad) / Math.max(maxZ - minZ, 1));
+    const ox = CW * 0.5 - 0.5 * (minX + maxX) * scale;
+    const oz = usableH * 0.5 - 0.5 * (minZ + maxZ) * scale;
     return { scale, ox, oz };
   }
 
@@ -511,11 +521,16 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     userModified = false;
     const r = rooms[roomIdx];
     const p = r.presets[presetKey];
-    targetPose = { x: p.x, z: p.z, yaw: p.yaw };
+    targetPose = { x: p.x, z: p.z, y: p.y ?? 0, yaw: p.yaw };
+    curSize = {
+      w: p.w ?? r.target_size.w,
+      h: p.h ?? r.target_size.h,
+      d: p.d ?? r.target_size.d
+    };
     const deg = Math.round(p.yaw * 180 / Math.PI);
     yawSlider.value = deg;
     yawReadout.textContent = deg + "°";
-    roomMeta.innerHTML = `<strong>${r.room_type}</strong> · ${r.n_vertices} polygon vertices · ${r.floor_area_m2} m² · Target: <strong>${r.target_label}</strong> (${r.target_size.w}m × ${r.target_size.d}m) · Calls: <strong>${p.calls}</strong>`;
+    roomMeta.innerHTML = `<strong>${r.room_type}</strong> · ${r.n_vertices} polygon vertices · ${r.floor_area_m2} m² · Target: <strong>${r.target_label}</strong> (${curSize.w}m × ${curSize.d}m) · Calls: <strong>${p.calls}</strong>`;
     Array.from(roomBtns.children).forEach((b, i) => b.classList.toggle("active", i === roomIdx));
     Array.from(presetBtns.children).forEach(b => {
       b.classList.remove("active", "active-bad", "active-good");
@@ -530,7 +545,8 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     const r = rooms[roomIdx];
     const tf = getTransform();
     const toScr = (x, z) => [tf.ox + x * tf.scale, tf.oz + z * tf.scale];
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    ctx.clearRect(0, 0, CW, CH);
 
     // Polygon
     ctx.beginPath();
@@ -541,71 +557,177 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     ctx.closePath();
     ctx.fillStyle = "#16223b";
     ctx.fill();
-    ctx.lineWidth = 2.6;
+    ctx.lineWidth = 2.4;
     ctx.strokeStyle = "#38bdf8";
     ctx.stroke();
 
-    const tCorners = boxCorners(targetPose.x, targetPose.z, r.target_size.w, r.target_size.d, targetPose.yaw);
+    const tCorners = boxCorners(targetPose.x, targetPose.z, curSize.w, curSize.d, targetPose.yaw);
     const oob = checkOOB(tCorners, r.polygon);
     let colCount = 0;
 
-    // Existing furniture
+    // Existing furniture (distinguish ceiling fixtures at y >= 1.4m; Y-up floor-anchored [y, y+h])
     for (const ex of r.existing) {
       const c = boxCorners(ex.x, ex.z, ex.w, ex.d, ex.yaw);
-      const yOverlap = (Math.min(ex.y + ex.h*0.5, r.presets[activePreset].y + r.target_size.h*0.5) -
-                        Math.max(ex.y - ex.h*0.5, r.presets[activePreset].y - r.target_size.h*0.5)) > 0.02;
+      const yOverlap = (Math.min(ex.y + ex.h, targetPose.y + curSize.h) -
+                        Math.max(ex.y, targetPose.y)) > 0.02;
       const hit = yOverlap && satOverlap(tCorners, c);
       if (hit) colCount++;
+      const isCeil = ex.y >= 1.4;
+      ctx.save();
       ctx.beginPath();
       c.forEach((pt, i) => { const [sx, sz] = toScr(pt[0], pt[1]); if (i===0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
       ctx.closePath();
-      ctx.fillStyle = hit ? "rgba(239,68,68,0.34)" : "rgba(59,130,246,0.28)";
+      if (hit) {
+        ctx.fillStyle = "rgba(239,68,68,0.34)";
+        ctx.strokeStyle = "#f87171";
+        ctx.lineWidth = 2.1;
+      } else if (isCeil) {
+        ctx.fillStyle = "rgba(148,163,184,0.08)";
+        ctx.strokeStyle = "rgba(148,163,184,0.55)";
+        ctx.lineWidth = 1.1;
+        ctx.setLineDash([4, 3]);
+      } else {
+        ctx.fillStyle = "rgba(59,130,246,0.28)";
+        ctx.strokeStyle = "#60a5fa";
+        ctx.lineWidth = 1.3;
+      }
       ctx.fill();
-      ctx.lineWidth = hit ? 2 : 1.3;
-      ctx.strokeStyle = hit ? "#f87171" : "#60a5fa";
       ctx.stroke();
+      ctx.restore();
+
       const [cx, cz] = toScr(ex.x, ex.z);
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "600 10px sans-serif";
+      ctx.fillStyle = isCeil ? "#94a3b8" : "#cbd5e1";
+      ctx.font = "600 9.5px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText(ex.label.slice(0, 11), cx, cz + 3);
+      ctx.fillText(isCeil ? `${ex.label.slice(0, 9)} (ceil)` : ex.label.slice(0, 12), cx, cz + 3);
     }
 
-    // Target object
+    // Optional GT reference ghost outline + forward chevron
+    const gt = r.gt_ref;
+    if (gt && showGtToggle && showGtToggle.checked) {
+      const gtC = boxCorners(gt.x, gt.z, gt.w, gt.d, gt.yaw);
+      const gtS = gtC.map(pt => toScr(pt[0], pt[1]));
+      ctx.save();
+      ctx.beginPath();
+      gtS.forEach(([sx, sz], i) => { if (i === 0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
+      ctx.closePath();
+      ctx.strokeStyle = "rgba(34,211,238,0.85)";
+      ctx.lineWidth = 1.8;
+      ctx.setLineDash([5, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Small forward indicator on GT ref
+      const [gx, gz] = toScr(gt.x, gt.z);
+      const gfx = Math.sin(gt.yaw), gfz = Math.cos(gt.yaw);
+      const gLen = Math.max(14, Math.min(24, 0.5 * gt.d * tf.scale + 8));
+      const gTipX = gx + gfx * gLen, gTipZ = gz + gfz * gLen;
+      ctx.beginPath();
+      ctx.moveTo(gx, gz);
+      ctx.lineTo(gTipX, gTipZ);
+      ctx.strokeStyle = "rgba(34,211,238,0.85)";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#67e8f9";
+      ctx.font = "700 9px ui-monospace, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("GT", gx, gz - 4);
+      ctx.restore();
+    }
+
+    // Target object & functional semantic status
     const valid = !oob && colCount === 0;
+    const fn = r.presets[activePreset].functional;
+    const hasFunc = !userModified && !!fn;
+    const allGood = hasFunc && fn.ergonomic_ok && (!fn.orientation_applicable || fn.orientation_ok);
+    const isWarn = valid && hasFunc && !allGood;
+
+    const tFill = !valid ? "rgba(239,68,68,0.44)" : (isWarn ? "rgba(245,158,11,0.38)" : "rgba(16,185,129,0.44)");
+    const tStroke = !valid ? "#f87171" : (isWarn ? "#f59e0b" : "#34d399");
+
+    const tScr = tCorners.map(pt => toScr(pt[0], pt[1]));
     ctx.beginPath();
-    tCorners.forEach((pt, i) => { const [sx, sz] = toScr(pt[0], pt[1]); if (i===0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
+    tScr.forEach(([sx, sz], i) => { if (i === 0) ctx.moveTo(sx, sz); else ctx.lineTo(sx, sz); });
     ctx.closePath();
-    ctx.fillStyle = valid ? "rgba(16,185,129,0.44)" : "rgba(239,68,68,0.45)";
+    ctx.fillStyle = tFill;
     ctx.fill();
-    ctx.lineWidth = 2.6;
-    ctx.strokeStyle = valid ? "#34d399" : "#f87171";
+    ctx.lineWidth = 2.4;
+    ctx.strokeStyle = tStroke;
     ctx.stroke();
 
-    // Forward indicator arrow
+    // Thick BACK (-Z) edge bar between tCorners[0] and tCorners[1]
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(tScr[0][0], tScr[0][1]);
+    ctx.lineTo(tScr[1][0], tScr[1][1]);
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = "round";
+    ctx.stroke();
+    ctx.restore();
+
+    // Forward (+Z) directional arrow with filled arrowhead
     const [tx, tz] = toScr(targetPose.x, targetPose.z);
     const fx = Math.sin(targetPose.yaw), fz = Math.cos(targetPose.yaw);
+    const arrowLen = Math.max(20, Math.min(34, 0.5 * curSize.d * tf.scale + 13));
+    const tipX = tx + fx * arrowLen, tipZ = tz + fz * arrowLen;
+    const headLen = 8, ang = Math.atan2(fz, fx);
+    ctx.save();
     ctx.beginPath();
     ctx.moveTo(tx, tz);
-    ctx.lineTo(tx + fx * 26, tz + fz * 26);
+    ctx.lineTo(tipX - 4 * fx, tipZ - 4 * fz);
     ctx.strokeStyle = "#fde047";
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 2.8;
     ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipZ);
+    ctx.lineTo(tipX - headLen * Math.cos(ang - Math.PI / 6), tipZ - headLen * Math.sin(ang - Math.PI / 6));
+    ctx.lineTo(tipX - headLen * Math.cos(ang + Math.PI / 6), tipZ - headLen * Math.sin(ang + Math.PI / 6));
+    ctx.closePath();
+    ctx.fillStyle = "#fde047";
+    ctx.fill();
     ctx.fillStyle = "#ffffff";
-    ctx.font = "700 11px sans-serif";
+    ctx.font = "700 10.5px sans-serif";
+    ctx.textAlign = "center";
     ctx.fillText(r.target_label, tx, tz - 6);
+    ctx.restore();
 
-    if (valid) {
-      sbStatus.className = "status-box status-ok";
-      sbStatus.textContent = "PASS · STRICT VALID (0 OOB · 0 SAT Collisions)";
-    } else {
+    // Compact bottom legend inside canvas
+    ctx.save();
+    ctx.font = "600 9.5px sans-serif";
+    ctx.textAlign = "left";
+    const ly = CH - 10;
+    const items = [
+      { c: "#f8fafc", t: "━ Back edge" },
+      { c: "#fde047", t: "➜ Front facing (+Z)" },
+      { c: "#67e8f9", t: "┄ GT ref" },
+      { c: "#f59e0b", t: "■ Geom PASS / Func FAIL" },
+      { c: "#94a3b8", t: "┄ Ceiling fixture" },
+    ];
+    let lx = 14;
+    for (const it of items) {
+      ctx.fillStyle = it.c;
+      ctx.fillText(it.t, lx, ly);
+      lx += ctx.measureText(it.t).width + 14;
+    }
+    ctx.restore();
+
+    if (!valid) {
       sbStatus.className = "status-box status-bad";
       sbStatus.textContent = `REJECTED · ${oob ? "Polygon OOB " : ""}${colCount ? `· ${colCount} SAT Collision(s)` : ""}`;
+    } else if (isWarn) {
+      sbStatus.className = "status-box status-warn";
+      sbStatus.textContent = "GEOM PASS (0 OOB · 0 SAT) · FUNCTIONAL SEMANTICS WARNING";
+    } else if (!userModified && fn) {
+      sbStatus.className = "status-box status-ok";
+      sbStatus.textContent = "PASS · STRICT VALID & FUNCTIONALLY ALIGNED";
+    } else {
+      sbStatus.className = "status-box status-ok";
+      sbStatus.textContent = "PASS · STRICT VALID (0 OOB · 0 SAT Collisions)";
     }
 
-    const fn = r.presets[activePreset].functional;
     if (userModified) {
       sbFuncStatus.style.borderColor = "var(--border)";
+      sbFuncStatus.style.color = "var(--muted)";
       sbFuncStatus.innerHTML = `<strong>Functional Semantics (Custom Pose):</strong> Preset baseline metrics paused during manual drag/rotate. Click <em>Reset Selected Preset</em> to inspect benchmark functional alignment.`;
     } else if (fn) {
       const orStr = fn.orientation_applicable
@@ -615,7 +737,6 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
       const pfStr = fn.partner_facing_ok !== null && fn.partner_facing_ok !== undefined ? ` · Facing: ${fn.partner_facing_ok ? "OK" : "FAIL"}` : "";
       const ergStr = fn.ergonomic_ok ? "PASS" : "FAIL";
       const clrStr = fn.min_clearance_m !== null && fn.min_clearance_m !== undefined ? `${fn.min_clearance_m}m` : "--";
-      const allGood = fn.ergonomic_ok && (!fn.orientation_applicable || fn.orientation_ok);
       sbFuncStatus.style.borderColor = allGood ? "var(--emerald)" : "var(--amber)";
       sbFuncStatus.style.color = allGood ? "#a7f3d0" : "#fde68a";
       sbFuncStatus.innerHTML = `<strong>Functional Semantics:</strong> Orient: <b>${orStr}</b>${wbStr}${pfStr}<br/>Ergonomic Pair: <b>${ergStr}</b> · Min Clearance: <b>${clrStr}</b>`;
@@ -650,11 +771,12 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     draw();
   };
   document.getElementById("resetBtn").onclick = () => loadRoom(roomIdx, activePreset);
+  if (showGtToggle) showGtToggle.onchange = () => draw();
 
   function canvasToWorld(e) {
     const rect = canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * (canvas.width / rect.width);
-    const sz = (e.clientY - rect.top) * (canvas.height / rect.height);
+    const sx = (e.clientX - rect.left) * (CW / rect.width);
+    const sz = (e.clientY - rect.top) * (CH / rect.height);
     const tf = getTransform();
     return [(sx - tf.ox) / tf.scale, (sz - tf.oz) / tf.scale];
   }
