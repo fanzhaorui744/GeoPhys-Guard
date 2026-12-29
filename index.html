@@ -295,19 +295,25 @@
     </p>
     <div class="cta-row">
       <a class="btn primary" href="#architecture">📐 Method Overview</a>
-      <span class="btn" style="opacity:0.8;cursor:default;">📄 Paper (Coming Soon)</span>
+      <a class="btn" href="paper/GeoPhys-Guard.pdf" target="_blank" rel="noopener">📄 Paper · Draft PDF</a>
+      <a class="btn" href="https://github.com/fanzhaorui744/GeoPhys-Guard/tree/main/experiments">Reproduce 8D–8F</a>
       <a class="btn" href="https://github.com/fanzhaorui744/GeoPhys-Guard" target="_blank">💻 GitHub Repository</a>
       <a class="btn emerald" href="#sandbox">🧪 Interactive Physics &amp; Semantics Sandbox</a>
       <a class="btn" href="#bibtex">📑 BibTeX</a>
     </div>
 
     <div class="kpi-grid">
-      <div class="kpi"><div class="val" style="color:var(--emerald)">99.55% / 100%*</div><div class="lbl">Latest Rigid / Shrink (670 Rooms)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--emerald)">99.55% / 100%*</div><div class="lbl">Single insertion · rigid / optional shrink</div></div>
       <div class="kpi"><div class="val" style="color:var(--blue)">&lt; 2 ms</div><div class="lbl">Exact Poly + 3D SAT + Minkowski</div></div>
-      <div class="kpi"><div class="val" style="color:var(--purple)">64.2% vs. 56.6%</div><div class="lbl">Fixed-Asset EqualMAP (all p≤0.0125)</div></div>
+      <div class="kpi"><div class="val" style="color:var(--purple)">64.2% vs. 56.6%</div><div class="lbl">Orientation · locked size, 3 seeds</div></div>
       <div class="kpi"><div class="val" style="color:var(--amber)">-43.8% / -38.2%</div><div class="lbl">Fewer Proj. (Free / Locked Rollout)</div></div>
     </div>
 
+    <p style="max-width:780px;margin:20px auto 0;color:var(--muted);font-size:0.95rem;line-height:1.6">
+      With all 1,046 object sizes fixed, direct projection and resampling each solve 92 of 100 rooms.
+      Resampling reduces solver interventions by 38.2% but adds 20 seconds per room.
+      <a href="results/FINAL_TOPVENUE_METRICS.json">View paired results</a>
+    </p>
     <img class="hero-gif" src="assets/rollout_demo.gif" alt="12-Step Empty-to-Full Autoregressive Rollout Demo"/>
   </div>
 </header>
@@ -381,7 +387,7 @@
     <div class="tab-bar" id="tabBar">
       <button class="chip active" data-tab="0">1. Cross-Scale &amp; Rigid vs. Shrink</button>
       <button class="chip" data-tab="1">2. Resampling Attribution &amp; MAP Ablation</button>
-      <button class="chip" data-tab="2">3. Unconfounded Rollouts</button>
+      <button class="chip" data-tab="2">3. Paired Rollouts</button>
       <button class="chip" data-tab="3">4. Verifier-DPO Self-Distillation</button>
       <button class="chip" data-tab="4">5. 3D Voxel &amp; Procedural Blender Audits</button>
     </div>
@@ -418,9 +424,11 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
       <div class="code-box">
         <button class="copy-btn" onclick="copyPre('bibCode', this)">Copy</button>
         <div style="font-size:0.8rem;color:var(--purple);font-weight:700;margin-bottom:8px;">BibTeX Citation</div>
-        <pre id="bibCode">@article{geophysguard2026,
+        <pre id="bibCode">@misc{geophysguard2026,
   title={Beyond Collision-Free Layouts: Selective Test-Time Reasoning and Constrained SE(2) Inference for Functional 3D Indoor Scene Generation},
-  author={GeoPhys-Guard Authors},
+  author={{GeoPhys-Guard Authors}},
+  howpublished={Working draft},
+  url={https://github.com/fanzhaorui744/GeoPhys-Guard},
   year={2026}
 }</pre>
       </div>
@@ -861,17 +869,17 @@ res = plugin.infer(generator, prompt, context=ctx)</pre>
     {
       img: "assets/figures/fig3_sys2_vs_directproj_semantics.png",
       stats: [
-        ["64.2% vs. 56.6% (All Seeds)", "Canonical GT 3-seed EqualMAP beats DirectProj unconditioned (GT p≤0.0125; S0-sz 62.0% vs 54.6%, p≤0.0243); N=145 Sys2 65.0% vs 42.5%"],
-        ["5-Way & Covariance Ablation", "FullCov offers no significant overall edge over EqualWeight (p≥0.21 GT); leads within unified rescued subset (69.8% vs 54.7%)"],
+        ["64.2% vs. 56.6% (All Seeds)", "Orientation on 205 applicable insertions with annotated sizes and categories. Three seeds, unadjusted paired p < 0.013 each."],
+        ["5-Way & Covariance Ablation", "No significant orientation advantage for FullCov over EqualWeight. Both reach 97.51% validity with annotated sizes."],
         ["68.0% Blind VLM Win Rate", "51 vs. 24 consistent wins across 180 AB+BA automated judge calls (p=0.00244)"]
       ]
     },
     {
       img: "assets/figures/fig4_rollout_survival_and_posthoc.png",
       stats: [
-        ["Completeness vs. Geometry", "ModeA omits items in 30% of rooms (34/1,046 = 3.25%); PostHoc+Rec Rigid hits 93.0% (26.1% disrupt vs 15.5% ModeB, p=3.81e-6)"],
+        ["Completeness vs. Geometry", "ModeA omits items in 30% of rooms (34/1,046 = 3.25%). Restoring missing objects before rigid post-hoc repair yields 93/100 complete, valid rooms."],
         ["99% Rigid ModeB (-43.8% Proj)", "Free-size rigid ModeB hits 99/100 (DirProj 94%, p=0.125) cutting projections 4.73→2.66 (p=9.40e-13); ShrinkOpt hits 100%"],
-        ["92% vs. 92% Locked GT Ceiling", "Bit-identical GT sizes tie at 92/100 (McNemar p=1.0), while ModeB still cuts projections 38.2% (4.84→2.99, p=7.20e-14)"]
+        ["92% vs. 92% · Locked sizes", "With all 1,046 sizes fixed, ModeB uses fewer projections (4.84 → 2.99) but takes longer (34.87 → 54.91 s/room). Each policy solves one room the other misses."]
       ]
     },
     {

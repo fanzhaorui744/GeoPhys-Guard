@@ -13,6 +13,7 @@ dependencies = [
     "numpy>=1.24",
     "scipy>=1.10",
     "httpx>=0.25",
+    "shapely>=2.0",
 ]
 
 [tool.setuptools.packages.find]
