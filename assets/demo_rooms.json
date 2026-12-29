@@ -1,215 +1,5 @@
 [
   {
-    "scene_idx": 143,
-    "room_type": "Bedroom",
-    "n_vertices": 14,
-    "floor_area_m2": 13.3,
-    "target_label": "Sideboard",
-    "target_size": {
-      "w": 1.1,
-      "h": 0.95,
-      "d": 0.4
-    },
-    "gt_ref": {
-      "x": 1.42,
-      "z": 0.02,
-      "y": 0.0,
-      "w": 1.1,
-      "h": 0.95,
-      "d": 0.4,
-      "yaw": -1.5708
-    },
-    "polygon": [
-      [
-        -1.65,
-        1.35
-      ],
-      [
-        -1.15,
-        1.35
-      ],
-      [
-        -1.15,
-        2.35
-      ],
-      [
-        0.55,
-        2.35
-      ],
-      [
-        0.55,
-        1.35
-      ],
-      [
-        1.45,
-        1.35
-      ],
-      [
-        1.45,
-        0.55
-      ],
-      [
-        1.65,
-        0.55
-      ],
-      [
-        1.65,
-        -2.15
-      ],
-      [
-        1.55,
-        -2.15
-      ],
-      [
-        1.55,
-        -2.35
-      ],
-      [
-        0.65,
-        -2.35
-      ],
-      [
-        0.65,
-        -2.15
-      ],
-      [
-        -1.65,
-        -2.15
-      ]
-    ],
-    "existing": [
-      {
-        "label": "Nightstand",
-        "x": -1.41,
-        "z": -1.31,
-        "y": 0.0,
-        "w": 0.4,
-        "h": 0.55,
-        "d": 0.39,
-        "yaw": 1.5708
-      },
-      {
-        "label": "Wardrobe",
-        "x": -0.08,
-        "z": -1.88,
-        "y": 0.0,
-        "w": 2.98,
-        "h": 2.33,
-        "d": 0.35,
-        "yaw": 0.0
-      },
-      {
-        "label": "Office Chair",
-        "x": -0.28,
-        "z": 1.87,
-        "y": 0.0,
-        "w": 0.54,
-        "h": 0.84,
-        "d": 0.53,
-        "yaw": 0.0
-      },
-      {
-        "label": "Lamp",
-        "x": -0.07,
-        "z": -0.33,
-        "y": 2.75,
-        "w": 0.64,
-        "h": 0.15,
-        "d": 0.64,
-        "yaw": 0.0
-      },
-      {
-        "label": "Dressing Table",
-        "x": -1.45,
-        "z": 0.95,
-        "y": 0.0,
-        "w": 0.83,
-        "h": 1.05,
-        "d": 0.37,
-        "yaw": 1.5708
-      },
-      {
-        "label": "King-Size Bed",
-        "x": -0.38,
-        "z": -0.12,
-        "y": 0.0,
-        "w": 2.18,
-        "h": 1.27,
-        "d": 2.44,
-        "yaw": 1.5708
-      },
-      {
-        "label": "Shelf",
-        "x": 1.27,
-        "z": 1.12,
-        "y": 0.0,
-        "w": 0.34,
-        "h": 1.76,
-        "d": 0.39,
-        "yaw": -1.5708
-      }
-    ],
-    "presets": {
-      "s0": {
-        "x": -1.41,
-        "z": -1.23,
-        "y": 0.0,
-        "w": 1.81,
-        "h": 0.74,
-        "d": 0.44,
-        "yaw": 1.5708,
-        "calls": 1,
-        "functional": {
-          "ergonomic_ok": true,
-          "orientation_applicable": true,
-          "orientation_ok": true,
-          "orientation_err_deg": 0.0,
-          "wall_back_ok": true,
-          "partner_facing_ok": null,
-          "min_clearance_m": 0.0
-        }
-      },
-      "directproj": {
-        "x": -0.307,
-        "z": -1.447,
-        "y": 0.0,
-        "w": 1.81,
-        "h": 0.74,
-        "d": 0.44,
-        "yaw": 3.1416,
-        "calls": 1,
-        "functional": {
-          "ergonomic_ok": true,
-          "orientation_applicable": true,
-          "orientation_ok": false,
-          "orientation_err_deg": 180.0,
-          "wall_back_ok": false,
-          "partner_facing_ok": null,
-          "min_clearance_m": 0.003
-        }
-      },
-      "s2v2": {
-        "x": 1.19,
-        "z": -0.19,
-        "y": 0.0,
-        "w": 1.8,
-        "h": 0.95,
-        "d": 0.41,
-        "yaw": -1.5708,
-        "calls": 4,
-        "functional": {
-          "ergonomic_ok": true,
-          "orientation_applicable": true,
-          "orientation_ok": true,
-          "orientation_err_deg": 0.0,
-          "wall_back_ok": true,
-          "partner_facing_ok": null,
-          "min_clearance_m": 0.145
-        }
-      }
-    }
-  },
-  {
     "scene_idx": 496,
     "room_type": "Livingroom",
     "n_vertices": 10,
@@ -597,6 +387,216 @@
           "wall_back_ok": false,
           "partner_facing_ok": null,
           "min_clearance_m": 0.21
+        }
+      }
+    }
+  },
+  {
+    "scene_idx": 143,
+    "room_type": "Bedroom",
+    "n_vertices": 14,
+    "floor_area_m2": 13.3,
+    "target_label": "Sideboard",
+    "target_size": {
+      "w": 1.1,
+      "h": 0.95,
+      "d": 0.4
+    },
+    "gt_ref": {
+      "x": 1.42,
+      "z": 0.02,
+      "y": 0.0,
+      "w": 1.1,
+      "h": 0.95,
+      "d": 0.4,
+      "yaw": -1.5708
+    },
+    "polygon": [
+      [
+        -1.65,
+        1.35
+      ],
+      [
+        -1.15,
+        1.35
+      ],
+      [
+        -1.15,
+        2.35
+      ],
+      [
+        0.55,
+        2.35
+      ],
+      [
+        0.55,
+        1.35
+      ],
+      [
+        1.45,
+        1.35
+      ],
+      [
+        1.45,
+        0.55
+      ],
+      [
+        1.65,
+        0.55
+      ],
+      [
+        1.65,
+        -2.15
+      ],
+      [
+        1.55,
+        -2.15
+      ],
+      [
+        1.55,
+        -2.35
+      ],
+      [
+        0.65,
+        -2.35
+      ],
+      [
+        0.65,
+        -2.15
+      ],
+      [
+        -1.65,
+        -2.15
+      ]
+    ],
+    "existing": [
+      {
+        "label": "Nightstand",
+        "x": -1.41,
+        "z": -1.31,
+        "y": 0.0,
+        "w": 0.4,
+        "h": 0.55,
+        "d": 0.39,
+        "yaw": 1.5708
+      },
+      {
+        "label": "Wardrobe",
+        "x": -0.08,
+        "z": -1.88,
+        "y": 0.0,
+        "w": 2.98,
+        "h": 2.33,
+        "d": 0.35,
+        "yaw": 0.0
+      },
+      {
+        "label": "Office Chair",
+        "x": -0.28,
+        "z": 1.87,
+        "y": 0.0,
+        "w": 0.54,
+        "h": 0.84,
+        "d": 0.53,
+        "yaw": 0.0
+      },
+      {
+        "label": "Lamp",
+        "x": -0.07,
+        "z": -0.33,
+        "y": 2.75,
+        "w": 0.64,
+        "h": 0.15,
+        "d": 0.64,
+        "yaw": 0.0
+      },
+      {
+        "label": "Dressing Table",
+        "x": -1.45,
+        "z": 0.95,
+        "y": 0.0,
+        "w": 0.83,
+        "h": 1.05,
+        "d": 0.37,
+        "yaw": 1.5708
+      },
+      {
+        "label": "King-Size Bed",
+        "x": -0.38,
+        "z": -0.12,
+        "y": 0.0,
+        "w": 2.18,
+        "h": 1.27,
+        "d": 2.44,
+        "yaw": 1.5708
+      },
+      {
+        "label": "Shelf",
+        "x": 1.27,
+        "z": 1.12,
+        "y": 0.0,
+        "w": 0.34,
+        "h": 1.76,
+        "d": 0.39,
+        "yaw": -1.5708
+      }
+    ],
+    "presets": {
+      "s0": {
+        "x": -1.41,
+        "z": -1.23,
+        "y": 0.0,
+        "w": 1.81,
+        "h": 0.74,
+        "d": 0.44,
+        "yaw": 1.5708,
+        "calls": 1,
+        "functional": {
+          "ergonomic_ok": true,
+          "orientation_applicable": true,
+          "orientation_ok": true,
+          "orientation_err_deg": 0.0,
+          "wall_back_ok": true,
+          "partner_facing_ok": null,
+          "min_clearance_m": 0.0
+        }
+      },
+      "directproj": {
+        "x": -0.307,
+        "z": -1.447,
+        "y": 0.0,
+        "w": 1.81,
+        "h": 0.74,
+        "d": 0.44,
+        "yaw": 3.1416,
+        "calls": 1,
+        "functional": {
+          "ergonomic_ok": true,
+          "orientation_applicable": true,
+          "orientation_ok": false,
+          "orientation_err_deg": 180.0,
+          "wall_back_ok": false,
+          "partner_facing_ok": null,
+          "min_clearance_m": 0.003
+        }
+      },
+      "s2v2": {
+        "x": 1.19,
+        "z": -0.19,
+        "y": 0.0,
+        "w": 1.8,
+        "h": 0.95,
+        "d": 0.41,
+        "yaw": -1.5708,
+        "calls": 4,
+        "functional": {
+          "ergonomic_ok": true,
+          "orientation_applicable": true,
+          "orientation_ok": true,
+          "orientation_err_deg": 0.0,
+          "wall_back_ok": true,
+          "partner_facing_ok": null,
+          "min_clearance_m": 0.145
         }
       }
     }

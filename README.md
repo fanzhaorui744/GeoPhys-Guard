@@ -8,7 +8,7 @@
   </a>
   <img src="https://img.shields.io/badge/📄%20Paper-Coming%20Soon-6366f1?style=for-the-badge" alt="Paper Coming Soon"/>
   <a href="results/FINAL_TOPVENUE_METRICS.json">
-    <img src="https://img.shields.io/badge/📊%20Strict%20Valid-99.4%25%20Rigid%20%7C%20100%25%20Opt-10b981?style=for-the-badge" alt="99.4% Rigid / 100% Optional Shrink Valid"/>
+    <img src="https://img.shields.io/badge/📊%20Strict%20Valid-99.55%25%20Rigid%20%7C%20100%25%20Opt-10b981?style=for-the-badge" alt="99.55% Rigid / 100% Optional Shrink Valid"/>
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-slate?style=for-the-badge" alt="MIT License"/>
@@ -26,7 +26,7 @@
 
 <p align="center">
   <img src="assets/rollout_demo.gif" alt="12-Step Autoregressive Rollout: Unguarded Collapse vs GeoPhys-Guard" width="96%"/><br/>
-  <sub><b>12-Step Empty-to-Full Rollout (Real 3D-FRONT Non-Rectangular Room):</b> Unguarded autoregressive generation compounds collisions to <b>0%</b> final validity (with 30% missing objects), whereas incremental <b>GeoPhys-Guard</b> sustains <b>100.0%</b> completeness and strict 0 cm feasibility.</sub>
+  <sub><b>12-Step Empty-to-Full Rollout (Real 3D-FRONT Non-Rectangular Room):</b> Unguarded autoregressive generation compounds collisions to <b>0%</b> final validity (with 30% of rooms omitting objects; 34/1,046 total), whereas incremental <b>GeoPhys-Guard</b> sustains <b>100.0%</b> completeness and strict 0 cm feasibility.</sub>
 </p>
 
 <table>
@@ -50,14 +50,16 @@
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | ReSpace-1.5B `S0` (Greedy) | 670 Rooms | 56.27% | 24.33% | 26.72% | — | 1.00 / 3.06s |
 | ReSpace-1.5B `DiffGradOpt` | 670 Rooms | 63.73% | 3.88% | 35.52% | — | 1.00 / 3.07s |
-| ReSpace-1.5B `DirectProj` (Rigid / Shrink*) | 670 Rooms | 98.81% / 99.85%* | 0.00% | 0.15%* | — | 1.00 / 3.66s |
-| **ReSpace-1.5B + GeoPhys-Guard (Rigid / Shrink*)** | **670 Rooms** | **99.40% / 100.00%*** | **0.00%** | **0.00%*** | **100.00%*** | **1.98 / 6.14s** |
+| ReSpace-1.5B `DirectProj` (Rigid / Shrink*) | 670 Rooms | 98.96% / 99.85%* | 0.00% | 0.15%* | — | 1.00 / 3.29s |
+| **ReSpace-1.5B + GeoPhys-Guard (Census / Latest Rigid)** | **670 Rooms** | **99.40% / 99.55% (100%*)** | **0.00%** | **0.00%*** | **100.00%*** | **1.98 / 6.14s** |
+| ReSpace-1.5B `ModeB` 100-Room Rollout (Free Rigid / Shrink*) | 100 Rollouts | 99.00% / 100.00%* | 0.00%* | 0.00%* | 100.00%* | 15.02 req (`-43.8%` proj) / 55.64s |
+| ReSpace-1.5B `ModeB` vs `Inc. DirectProj` (Locked GT Sizes) | 100 Locked | 92.00% vs 92.00% ($p=1.0$) | — | — | — | `2.99 vs 4.84` proj (`-38.2%`, $p=7.2\times 10^{-14}$) |
 | LayoutVLM GradSolver (`gpt-6.2-sol`) | 150 Hard | 61.33% | 28.67% | 5.33% | 90.67% | 1.00 / 35.63s |
 | Holodeck-DFS 15 cm (`gpt-6.2-sol`) | 150 Hard | 88.00% | 2.00% | 3.33% | — | 1.00 / 7.05s |
 | **GPT-6.2-sol + GeoPhys-Guard** | **150 Hard** | **100.00%** | **0.00%** | **0.00%** | **100.00%** | **1.27 / 25.95s** |
-| **DPO Self-Distilled + GeoPhys-Guard** | **670 Rooms** | **100.00%*** | **0.00%** | **0.00%** | **—** | **1.80 (`-33.8%` proj) / 4.66s (`1.32×`)** |
+| **DPO Self-Distilled + Guard (`S2_v2` setup)** | **670 Rooms** | **100.00%*** | **0.00%** | **0.00%** | **—** | **1.80 (`-33.8%` proj) / 4.66s (`1.32×`)** |
 
-<sub>*`Rigid` strictly enforces object dimensions (`allow_scale_shrink=False`, default); `Shrink*` enables the optional $\le 20\%$ XY shrink fallback on hyper-dense rooms.</sub>
+<sub>*`Rigid` strictly enforces object dimensions (`allow_scale_shrink=False`, default; latest `FullCov+Powell` achieves `667/670 = 99.55%` single-step and `99/100 = 99.00%` `ModeB` free-size rollout with `-43.76%` forced projections `2.66 vs 4.73`, Wilcoxon `p=9.40e-13`; bit-identical locked GT rollout ties `92.00% vs 92.00%` with `-38.22%` forced projections `2.99 vs 4.84`, `p=7.20e-14`; 3-seed canonical GT Fixed-Asset `EqualWeight MAP` beats `DirectProj` unconditioned across all seeds: `64.23% vs 56.58%` GT `p<=0.0125`, `61.98% vs 54.60%` `S0`-sz `p<=0.0243`); `Shrink*` enables the optional $\le 20\%$ XY shrink fallback on hyper-dense rooms.</sub>
 
 <table>
   <tr>
@@ -83,7 +85,15 @@ python -m unittest discover -s geophys_layout_guard/tests
 ```python
 from geophys_layout_guard import GeoPhysPlugin, PluginConfig, ReSpaceAdapter
 
-plugin = GeoPhysPlugin(ReSpaceAdapter(), PluginConfig(mode="incremental"))
+plugin = GeoPhysPlugin(
+    ReSpaceAdapter(),
+    PluginConfig(
+        mode="incremental",
+        strict_0cm_gate=True,
+        enable_walkability_gate=True,
+        allow_scale_shrink=False,
+    ),
+)
 res = plugin.infer(generator, prompt, context=ctx)
 print(res.gate_report.passed, res.telemetry.llm_calls, res.output_native)
 ```
